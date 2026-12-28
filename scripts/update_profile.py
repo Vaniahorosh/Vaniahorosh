@@ -370,14 +370,12 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
     t = THEMES[theme_name]
     is_ru = lang == "ru"
 
-    title = "Живая статистика" if is_ru else "Live overview"
-    subtitle = "Автообновление каждые 6 часов" if is_ru else "Auto-updated every 6 hours"
+    title = "Статистика" if is_ru else "Statistics"
     lbl_repos = "Репозитории" if is_ru else "Repositories"
     lbl_commits = "Контрибуции / год" if is_ru else "Contributions / yr"
     lbl_stars = "Звёзды" if is_ru else "Stars"
     lbl_followers = "Подписчики" if is_ru else "Followers"
     lbl_langs = "Распределение языков" if is_ru else "Top languages"
-    lbl_streak = f"Серия: {stats['current_streak']} дн." if is_ru else f"Streak: {stats['current_streak']} d"
     lbl_updated = f"Обновлено · {stats['updated_at']}" if is_ru else f"Updated · {stats['updated_at']}"
 
     # Metric tiles
@@ -437,12 +435,7 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
     <animate attributeName="r" values="4.5;6.2;4.5" dur="2.6s" repeatCount="indefinite"/>
     <animate attributeName="opacity" values="1;0.65;1" dur="2.6s" repeatCount="indefinite"/>
   </circle>
-  <text x="69" y="42" fill="{t['text']}" font-family="{FONT_SANS}" font-size="18" font-weight="700" letter-spacing="-0.02em">{html.escape(title)}</text>
-  <text x="69" y="59" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12">{html.escape(subtitle)}</text>
-
-  <!-- Streak pill -->
-  <rect x="708" y="28" width="140" height="32" rx="16" fill="{t['primary_container']}"/>
-  <text x="778" y="48.5" text-anchor="middle" fill="{t['on_primary_container']}" font-family="{FONT_MONO}" font-size="12" font-weight="600">{html.escape(lbl_streak)}</text>
+  <text x="69" y="50.5" fill="{t['text']}" font-family="{FONT_SANS}" font-size="19" font-weight="700" letter-spacing="-0.02em">{html.escape(title)}</text>
 
   <!-- Metric bento tiles -->{"".join(tiles_svg)}
 
