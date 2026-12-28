@@ -36,6 +36,26 @@
       <path d="M-10 8 V-2 A10 10 0 0 1 10 -2 V8 Z" fill="#533E87"/>
     </g></g>
   </g>
+  <defs><clipPath id="snow-clip-880-304-11"><rect x="1" y="1" width="878" height="302" rx="27"/></clipPath></defs>
+  <g clip-path="url(#snow-clip-880-304-11)" pointer-events="none">
+    <path d="M 46 1 C 72 13, 118 11, 152 6 C 186 14, 228 11, 256 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <path d="M 620 1 C 656 12, 700 15, 740 7 C 778 14, 814 11, 838 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <path d="M 352 1 C 390 11, 424 14, 460 7 C 492 13, 516 10, 538 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <circle cx="400.2" cy="-6" r="2.2" fill="#FFFFFF" opacity="0.55"><animateTransform attributeName="transform" type="translate" values="0,0;0.3,320" dur="16.0s" begin="-7.5s" repeatCount="indefinite"/></circle>
+    <circle cx="176.4" cy="-6" r="2.1" fill="#FFFFFF" opacity="0.44"><animateTransform attributeName="transform" type="translate" values="0,0;-13.0,320" dur="13.9s" begin="-11.0s" repeatCount="indefinite"/></circle>
+    <circle cx="97.8" cy="-6" r="2.5" fill="#FFFFFF" opacity="0.71"><animateTransform attributeName="transform" type="translate" values="0,0;15.4,320" dur="14.4s" begin="-0.6s" repeatCount="indefinite"/></circle>
+    <circle cx="568.7" cy="-6" r="2.3" fill="#FFFFFF" opacity="0.34"><animateTransform attributeName="transform" type="translate" values="0,0;0.9,320" dur="10.6s" begin="-0.2s" repeatCount="indefinite"/></circle>
+    <circle cx="181.0" cy="-6" r="1.7" fill="#FFFFFF" opacity="0.66"><animateTransform attributeName="transform" type="translate" values="0,0;-1.9,320" dur="9.7s" begin="-4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="456.0" cy="-6" r="2.3" fill="#FFFFFF" opacity="0.43"><animateTransform attributeName="transform" type="translate" values="0,0;-1.4,320" dur="13.0s" begin="-8.6s" repeatCount="indefinite"/></circle>
+    <circle cx="856.0" cy="-6" r="2.8" fill="#FFFFFF" opacity="0.41"><animateTransform attributeName="transform" type="translate" values="0,0;-5.9,320" dur="15.4s" begin="-10.9s" repeatCount="indefinite"/></circle>
+    <circle cx="263.6" cy="-6" r="1.5" fill="#FFFFFF" opacity="0.47"><animateTransform attributeName="transform" type="translate" values="0,0;11.1,320" dur="14.9s" begin="-6.0s" repeatCount="indefinite"/></circle>
+    <circle cx="822.9" cy="-6" r="2.6" fill="#FFFFFF" opacity="0.51"><animateTransform attributeName="transform" type="translate" values="0,0;13.1,320" dur="9.5s" begin="-2.0s" repeatCount="indefinite"/></circle>
+    <circle cx="841.6" cy="-6" r="2.0" fill="#FFFFFF" opacity="0.43"><animateTransform attributeName="transform" type="translate" values="0,0;8.9,320" dur="10.0s" begin="-6.3s" repeatCount="indefinite"/></circle>
+    <circle cx="94.9" cy="-6" r="1.9" fill="#FFFFFF" opacity="0.42"><animateTransform attributeName="transform" type="translate" values="0,0;-12.2,320" dur="16.2s" begin="-12.3s" repeatCount="indefinite"/></circle>
+    <circle cx="106.5" cy="-6" r="1.5" fill="#FFFFFF" opacity="0.5"><animateTransform attributeName="transform" type="translate" values="0,0;1.9,320" dur="15.1s" begin="-2.7s" repeatCount="indefinite"/></circle>
+    <circle cx="181.4" cy="-6" r="2.4" fill="#FFFFFF" opacity="0.49"><animateTransform attributeName="transform" type="translate" values="0,0;-12.3,320" dur="10.4s" begin="-6.7s" repeatCount="indefinite"/></circle>
+    <circle cx="200.0" cy="-6" r="1.8" fill="#FFFFFF" opacity="0.67"><animateTransform attributeName="transform" type="translate" values="0,0;-6.3,320" dur="16.3s" begin="-13.1s" repeatCount="indefinite"/></circle>
+  </g>
 
   <!-- Header -->
   <circle cx="44" cy="44" r="14" fill="#43316B"/>
@@ -50,7 +70,7 @@
   <text x="52" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">3</text>
   <text x="52" y="152" fill="#9D92B0" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Repositories</text>
   <rect x="238" y="86" width="194" height="84" rx="22" fill="#1C1924"/>
-  <text x="258" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">456</text>
+  <text x="258" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">457</text>
   <text x="258" y="152" fill="#9D92B0" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Contributions / yr</text>
   <rect x="444" y="86" width="194" height="84" rx="22" fill="#1C1924"/>
   <text x="464" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">2</text>
@@ -61,7 +81,7 @@
 
   <!-- Languages -->
   <text x="32" y="210" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">Top languages</text>
-  <text x="848" y="210" text-anchor="end" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5">Updated · 28.12.2026 · 19:09 MSK</text>
+  <text x="848" y="210" text-anchor="end" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5">Updated · 28.12.2026 · 19:52 MSK</text>
   <rect x="32" y="224" width="816" height="16" rx="8" fill="#262231"/>
   <rect x="32" y="224" width="498" height="16" rx="8" fill="#B28CFF"/>
   <rect x="534" y="224" width="193" height="16" rx="8" fill="#F09E54"/>

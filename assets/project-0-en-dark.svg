@@ -1,6 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="432" height="96" viewBox="0 0 432 96" fill="none">
   <title>Prime_messenger</title>
   <rect x="0.5" y="0.5" width="431" height="95" rx="22" fill="#131118" stroke="#322C42" stroke-width="1"/>
+  <defs><clipPath id="snow-clip-432-96-31"><rect x="1" y="1" width="430" height="94" rx="27"/></clipPath></defs>
+  <g clip-path="url(#snow-clip-432-96-31)" pointer-events="none">
+    <path d="M 46 1 C 72 10, 118 8, 152 3 C 186 11, 228 8, 256 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <path d="M 172 1 C 208 9, 252 12, 292 4 C 330 11, 366 8, 390 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <circle cx="26.8" cy="-6" r="1.6" fill="#FFFFFF" opacity="0.36"><animateTransform attributeName="transform" type="translate" values="0,0;-11.6,112" dur="12.2s" begin="-8.3s" repeatCount="indefinite"/></circle>
+    <circle cx="111.9" cy="-6" r="2.5" fill="#FFFFFF" opacity="0.37"><animateTransform attributeName="transform" type="translate" values="0,0;5.2,112" dur="10.5s" begin="-7.8s" repeatCount="indefinite"/></circle>
+    <circle cx="229.8" cy="-6" r="2.0" fill="#FFFFFF" opacity="0.33"><animateTransform attributeName="transform" type="translate" values="0,0;-13.0,112" dur="12.4s" begin="-12.4s" repeatCount="indefinite"/></circle>
+    <circle cx="386.6" cy="-6" r="2.0" fill="#FFFFFF" opacity="0.7"><animateTransform attributeName="transform" type="translate" values="0,0;-4.3,112" dur="10.9s" begin="-3.6s" repeatCount="indefinite"/></circle>
+    <circle cx="103.6" cy="-6" r="1.7" fill="#FFFFFF" opacity="0.66"><animateTransform attributeName="transform" type="translate" values="0,0;14.5,112" dur="13.6s" begin="-7.4s" repeatCount="indefinite"/></circle>
+    <circle cx="159.9" cy="-6" r="1.7" fill="#FFFFFF" opacity="0.61"><animateTransform attributeName="transform" type="translate" values="0,0;-15.0,112" dur="15.4s" begin="-15.2s" repeatCount="indefinite"/></circle>
+  </g>
   <g opacity="0.72">
     <g transform="translate(392, 32)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
