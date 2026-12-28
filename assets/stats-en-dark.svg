@@ -50,7 +50,7 @@
   <text x="52" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">3</text>
   <text x="52" y="152" fill="#9D92B0" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Repositories</text>
   <rect x="238" y="86" width="194" height="84" rx="22" fill="#1C1924"/>
-  <text x="258" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">453</text>
+  <text x="258" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">0</text>
   <text x="258" y="152" fill="#9D92B0" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Contributions / yr</text>
   <rect x="444" y="86" width="194" height="84" rx="22" fill="#1C1924"/>
   <text x="464" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">2</text>
@@ -61,23 +61,19 @@
 
   <!-- Languages -->
   <text x="32" y="210" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">Top languages</text>
-  <text x="848" y="210" text-anchor="end" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5">Updated · 28.12.2026 · 18:54 MSK</text>
+  <text x="848" y="210" text-anchor="end" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5">Updated · 28.12.2026 · 19:00 MSK</text>
   <rect x="32" y="224" width="816" height="16" rx="8" fill="#262231"/>
-  <rect x="32" y="224" width="498" height="16" rx="8" fill="#B28CFF"/>
-  <rect x="534" y="224" width="193" height="16" rx="8" fill="#F09E54"/>
-  <rect x="731" y="224" width="105" height="16" rx="8" fill="#89C97E"/>
-  <rect x="840" y="224" width="8" height="16" rx="8" fill="#E8D366"/>
+  <rect x="32" y="224" width="267" height="16" rx="8" fill="#B28CFF"/>
+  <rect x="303" y="224" width="267" height="16" rx="8" fill="#89C97E"/>
+  <rect x="574" y="224" width="274" height="16" rx="8" fill="#67B98A"/>
 
   <circle cx="38" cy="264" r="5.5" fill="#B28CFF"/>
   <text x="51" y="268" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">Kotlin</text>
-  <text x="106.6" y="268" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">62%</text>
-  <circle cx="208" cy="264" r="5.5" fill="#F09E54"/>
-  <text x="221" y="268" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">Java</text>
-  <text x="261.4" y="268" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">24%</text>
-  <circle cx="378" cy="264" r="5.5" fill="#89C97E"/>
-  <text x="391" y="268" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">C#</text>
-  <text x="416.2" y="268" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">13%</text>
-  <circle cx="548" cy="264" r="5.5" fill="#E8D366"/>
-  <text x="561" y="268" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">JavaScript</text>
-  <text x="647.0" y="268" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">1%</text>
+  <text x="106.6" y="268" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">33%</text>
+  <circle cx="208" cy="264" r="5.5" fill="#89C97E"/>
+  <text x="221" y="268" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">C#</text>
+  <text x="246.2" y="268" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">33%</text>
+  <circle cx="378" cy="264" r="5.5" fill="#67B98A"/>
+  <text x="391" y="268" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">Python</text>
+  <text x="446.6" y="268" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">34%</text>
 </svg>
