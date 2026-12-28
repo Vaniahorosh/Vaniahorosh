@@ -276,7 +276,8 @@ def main() -> None:
         old.unlink()
     projects = fetch_projects()
     for idx, proj in enumerate(projects):
-        icon = fetch_repo_icon(proj["name"], proj["default_branch"])
+        skip_icons = {"prime_messenger"}
+        icon = None if proj["name"].lower() in skip_icons else fetch_repo_icon(proj["name"], proj["default_branch"])
         for lang in ("ru", "en"):
             for theme in ("dark", "light"):
                 render_card(proj, icon, lang, theme, idx)
