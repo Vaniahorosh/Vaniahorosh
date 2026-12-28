@@ -231,11 +231,7 @@ def render_hero_gif(lang: str, theme_name: str, avatar_img: Image.Image, card_ma
                 fill=clr,
             )
 
-        # Static Cookie9Sided halo frame behind photo (no rotation)
-        halo_pts = smooth_closed_polygon(cookie_cx, cookie_cy, 100 * SCALE, 85 * SCALE, 9, rot_deg=14.0)
-        draw.polygon(halo_pts, fill=t["primary_container"])
-
-        # Upright photo inside Cookie9Sided + purple outline
+        # Upright photo inside Cookie9Sided + purple outline (no halo shape behind it)
         canvas.alpha_composite(avatar_img, (int(cookie_cx - av_size / 2), int(cookie_cy - av_size / 2)))
         canvas.alpha_composite(ring)
 

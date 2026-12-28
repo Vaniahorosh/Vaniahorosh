@@ -636,19 +636,11 @@ def render_project_card_svg(project: dict, lang: str, theme_name: str, idx: int)
 
 
 def update_readme_projects(projects: list[dict]) -> None:
-    """Replace <!-- PROJECTS:START --> ... <!-- PROJECTS:END --> with live clickable cards."""
+    """Update inline RU and EN clickable project card blocks inside README.md (and README.en.md)."""
     if not projects:
         return
-    for filename, lang in (("README.md", "ru"), ("README.en.md", "en")):
-        readme_path = ROOT / filename
-        if not readme_path.exists():
-            continue
-        content = readme_path.read_text(encoding="utf-8")
-        start_tag = "<!-- PROJECTS:START -->"
-        end_tag = "<!-- PROJECTS:END -->"
-        if start_tag not in content or end_tag not in content:
-            continue
 
+    def _build_cards_html(lang: str) -> str:
         links = []
         for idx, proj in enumerate(projects):
             url = html.escape(proj["url"], quote=True)
@@ -665,12 +657,29 @@ def update_readme_projects(projects: list[dict]) -> None:
         rows = []
         for i in range(0, len(links), 2):
             rows.append("&nbsp;\n".join(links[i : i + 2]))
-        block = start_tag + "\n" + "\n<br>\n".join(rows) + "\n" + end_tag
+        return "\n<br>\n".join(rows)
 
+    def _replace_marker(content: str, start_tag: str, end_tag: str, inner: str) -> str:
+        if start_tag not in content or end_tag not in content:
+            return content
         before = content.split(start_tag, 1)[0]
         after = content.split(end_tag, 1)[1]
-        readme_path.write_text(before + block + after, encoding="utf-8")
-        print(f"Updated projects block in {filename}")
+        return before + start_tag + "\n" + inner + "\n" + end_tag + after
+
+    readme_path = ROOT / "README.md"
+    if readme_path.exists():
+        content = readme_path.read_text(encoding="utf-8")
+        content = _replace_marker(content, "<!-- PROJECTS_RU:START -->", "<!-- PROJECTS_RU:END -->", _build_cards_html("ru"))
+        content = _replace_marker(content, "<!-- PROJECTS_EN:START -->", "<!-- PROJECTS_EN:END -->", _build_cards_html("en"))
+        readme_path.write_text(content, encoding="utf-8")
+        print("Updated inline RU & EN projects blocks in README.md")
+
+    en_path = ROOT / "README.en.md"
+    if en_path.exists():
+        content = en_path.read_text(encoding="utf-8")
+        content = _replace_marker(content, "<!-- PROJECTS:START -->", "<!-- PROJECTS:END -->", _build_cards_html("en"))
+        en_path.write_text(content, encoding="utf-8")
+        print("Updated projects block in README.en.md")
 
 
 def main() -> None:

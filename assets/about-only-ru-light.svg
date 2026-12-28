@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="196" viewBox="0 0 880 196" fill="none">
-  <title>О себе и стек</title>
-  <rect x="0.5" y="0.5" width="879" height="195" rx="28" fill="#FFFFFF" stroke="#D3C8E8" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="172" viewBox="0 0 880 172" fill="none">
+  <title>О себе</title>
+  <rect x="0.5" y="0.5" width="879" height="171" rx="28" fill="#FFFFFF" stroke="#D3C8E8" stroke-width="1"/>
   <!-- Official M3E animated background shapes -->
   <g opacity="0.82">
-    <g transform="translate(742, 46)"><g>
+    <g transform="translate(748, 44)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
       <path d="M -2.5 -11.33 Q 0 -14 2.5 -11.33 Q 5 -8.66 8.56 -7.83 Q 12.12 -7 11.06 -3.5 Q 10 0 11.06 3.5 Q 12.12 7 8.56 7.83 Q 5 8.66 2.5 11.33 Q 0 14 -2.5 11.33 Q -5 8.66 -8.56 7.83 Q -12.12 7 -11.06 3.5 Q -10 0 -11.06 -3.5 Q -12.12 -7 -8.56 -7.83 Q -5 -8.66 -2.5 -11.33 Z" fill="#D6C6FA"/>
     </g></g>
-    <g transform="translate(808, 52)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,-7;0,0" dur="3.0s" repeatCount="indefinite"/>
+    <g transform="translate(814, 48)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="3.0s" repeatCount="indefinite"/>
       <path d="M -2.9 -9.4 Q 0 -13 2.9 -9.4 Q 5.8 -5.8 9.4 -2.9 Q 13 0 9.4 2.9 Q 5.8 5.8 2.9 9.4 Q 0 13 -2.9 9.4 Q -5.8 5.8 -9.4 2.9 Q -13 0 -9.4 -2.9 Q -5.8 -5.8 -2.9 -9.4 Z" fill="#E4D9FC"/>
     </g></g>
-    <g transform="translate(822, 134)"><g>
+    <g transform="translate(822, 122)"><g>
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
       <path d="M -1.32 -10.29 Q 0 -12.5 1.32 -10.29 Q 2.63 -8.08 4.99 -9.09 Q 7.35 -10.11 7.12 -7.56 Q 6.88 -5 9.38 -4.43 Q 11.89 -3.86 10.2 -1.93 Q 8.5 0 10.2 1.93 Q 11.89 3.86 9.38 4.43 Q 6.88 5 7.12 7.56 Q 7.35 10.11 4.99 9.09 Q 2.63 8.08 1.32 10.29 Q 0 12.5 -1.32 10.29 Q -2.63 8.08 -4.99 9.09 Q -7.35 10.11 -7.12 7.56 Q -6.88 5 -9.38 4.43 Q -11.89 3.86 -10.2 1.93 Q -8.5 0 -10.2 -1.93 Q -11.89 -3.86 -9.38 -4.43 Q -6.88 -5 -7.12 -7.56 Q -7.35 -10.11 -4.99 -9.09 Q -2.63 -8.08 -1.32 -10.29 Z" fill="#D6C6FA"/>
     </g></g>
-    <g transform="translate(756, 146)"><g>
+    <g transform="translate(756, 128)"><g>
       <animateTransform attributeName="transform" type="translate" values="0,0;5,-5;0,0" dur="3.3s" repeatCount="indefinite"/>
       <rect x="-13" y="-6" width="26" height="12" rx="6" transform="rotate(-14)" fill="#E4D9FC"/>
     </g></g>
-    <g transform="translate(682, 44)"><g>
+    <g transform="translate(688, 42)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
       <path d="M -1.57 -9.54 Q 0 -11.5 1.57 -9.54 Q 3.14 -7.58 5.64 -7.86 Q 8.13 -8.13 7.86 -5.64 Q 7.58 -3.14 9.54 -1.57 Q 11.5 0 9.54 1.57 Q 7.58 3.14 7.86 5.64 Q 8.13 8.13 5.64 7.86 Q 3.14 7.58 1.57 9.54 Q 0 11.5 -1.57 9.54 Q -3.14 7.58 -5.64 7.86 Q -8.13 8.13 -7.86 5.64 Q -7.58 3.14 -9.54 1.57 Q -11.5 0 -9.54 -1.57 Q -7.58 -3.14 -7.86 -5.64 Q -8.13 -8.13 -5.64 -7.86 Q -3.14 -7.58 -1.57 -9.54 Z" fill="#E4D9FC"/>
     </g></g>
@@ -29,20 +29,19 @@
   <circle cx="49" cy="47" r="7.5" stroke="#674EA7" stroke-width="2.1" fill="none"/>
   <circle cx="49" cy="47" r="2.4" fill="#674EA7"/>
 
-  <text x="82" y="53" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.02em">О себе и стек</text>
+  <text x="82" y="53" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="19" font-weight="700" letter-spacing="-0.02em">О себе</text>
 
-  <text x="30" y="96" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="500">Пишу код и развиваю свои Android-приложения. Основной упор делаю на Java,</text>
-  <text x="30" y="119" fill="#5D5370" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14">понемногу использую Kotlin и CSS. Нравится делать простой, понятный UI/UX-дизайн.</text>
+  <text x="30" y="96" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14.5" font-weight="500">Делаю Android-приложения и простой UI/UX-дизайн. Сейчас перехожу на Kotlin.</text>
 
-  <rect x="30" y="142" width="106" height="28" rx="14" fill="#F3EFFA"/>
-  <text x="83" y="160" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">Java · Main</text>
+  <rect x="30" y="118" width="124" height="28" rx="14" fill="#E8DDFE"/>
+  <text x="92" y="136" text-anchor="middle" fill="#210E4B" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="700">Kotlin · Focus</text>
 
-  <rect x="146" y="142" width="88" height="28" rx="14" fill="#F3EFFA"/>
-  <text x="190" y="160" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">Kotlin</text>
+  <rect x="164" y="118" width="76" height="28" rx="14" fill="#F3EFFA"/>
+  <text x="202" y="136" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">Java</text>
 
-  <rect x="244" y="142" width="66" height="28" rx="14" fill="#F3EFFA"/>
-  <text x="277" y="160" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">CSS</text>
+  <rect x="250" y="118" width="66" height="28" rx="14" fill="#F3EFFA"/>
+  <text x="283" y="136" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">CSS</text>
 
-  <rect x="320" y="142" width="86" height="28" rx="14" fill="#E6DCF5"/>
-  <text x="363" y="160" text-anchor="middle" fill="#210E4B" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">UI / UX</text>
+  <rect x="326" y="118" width="86" height="28" rx="14" fill="#E6DCF5"/>
+  <text x="369" y="136" text-anchor="middle" fill="#210E4B" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">UI / UX</text>
 </svg>
