@@ -222,9 +222,20 @@ def fetch_github_data() -> dict:
                 name
                 description
                 url
+                homepageUrl
                 updatedAt
                 stargazerCount
                 primaryLanguage { name }
+                latestRelease {
+                  tagName
+                  url
+                  releaseAssets(first: 5) {
+                    nodes {
+                      name
+                      downloadUrl
+                    }
+                  }
+                }
                 languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
                   edges {
                     size
@@ -270,10 +281,22 @@ def fetch_github_data() -> dict:
                         name = edge["node"]["name"]
                         lang_bytes[name] = lang_bytes.get(name, 0) + int(edge["size"] or 0)
                     if node.get("name", "").lower() != USERNAME.lower():
+                        rel = node.get("latestRelease") or {}
+                        assets = (rel.get("releaseAssets") or {}).get("nodes") or []
+                        dl_url = rel.get("url") or ""
+                        if assets:
+                            preferred = next(
+                                (a["downloadUrl"] for a in assets if a.get("name", "").lower().endswith((".apk", ".exe", ".msi", ".dmg", ".appimage", ".zip"))),
+                                assets[0].get("downloadUrl") or dl_url,
+                            )
+                            dl_url = preferred
                         project_nodes.append({
                             "name": node.get("name") or "",
                             "description": (node.get("description") or "").strip(),
                             "url": node.get("url") or f"https://github.com/{USERNAME}/{node.get('name', '')}",
+                            "homepage": (node.get("homepageUrl") or "").strip(),
+                            "release_tag": (rel.get("tagName") or "").strip(),
+                            "release_dl": dl_url.strip(),
                             "stars": int(node.get("stargazerCount") or 0),
                             "language": (node.get("primaryLanguage") or {}).get("name") or "",
                             "updated_at": node.get("updatedAt") or "",
@@ -650,29 +673,76 @@ def render_project_card_svg(project: dict, lang: str, theme_name: str, idx: int)
 """
 
 
+def render_pill_button_svg(label: str, theme_name: str, accent: bool = False) -> str:
+    """Render a minimal M3E pill button SVG (height 28) for Website / Release version."""
+    t = THEMES[theme_name]
+    w = max(68, int(len(label) * 7.8 + 30))
+    fill = t["primary_container"] if accent else t["surface_high"]
+    stroke = t["primary"] if accent else t["outline"]
+    text_c = t["on_primary_container"] if accent else t["text"]
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="28" viewBox="0 0 {w} 28" fill="none">
+  <title>{html.escape(label)}</title>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="27" rx="13.5" fill="{fill}" stroke="{stroke}" stroke-width="1"/>
+  <text x="{w / 2:.1f}" y="18" text-anchor="middle" fill="{text_c}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{html.escape(label)}</text>
+</svg>
+"""
+
+
 def update_readme_projects(projects: list[dict]) -> None:
     """Update inline RU and EN clickable project card blocks inside README.md (and README.en.md)."""
     if not projects:
         return
 
     def _build_cards_html(lang: str) -> str:
-        links = []
-        for idx, proj in enumerate(projects):
-            url = html.escape(proj["url"], quote=True)
-            alt = html.escape(proj["name"], quote=True)
-            dark_src = f"./assets/project-{idx}-{lang}-dark.svg"
-            light_src = f"./assets/project-{idx}-{lang}-light.svg"
-            links.append(
-                f'<a href="{url}"><picture>'
-                f'<source media="(prefers-color-scheme: dark)" srcset="{dark_src}">'
-                f'<source media="(prefers-color-scheme: light)" srcset="{light_src}">'
-                f'<img alt="{alt}" src="{dark_src}" width="49%">'
-                f'</picture></a>'
-            )
+        # Build clean aligned table so each project card can have its own Website + version buttons underneath
         rows = []
-        for i in range(0, len(links), 2):
-            rows.append("&nbsp;\n".join(links[i : i + 2]))
-        return "\n<br>\n".join(rows)
+        for i in range(0, len(projects), 2):
+            chunk = projects[i : i + 2]
+            cells = []
+            for offset, proj in enumerate(chunk):
+                idx = i + offset
+                url = html.escape(proj["url"], quote=True)
+                alt = html.escape(proj["name"], quote=True)
+                dark_src = f"./assets/project-{idx}-{lang}-dark.svg"
+                light_src = f"./assets/project-{idx}-{lang}-light.svg"
+                card = (
+                    f'<a href="{url}"><picture>'
+                    f'<source media="(prefers-color-scheme: dark)" srcset="{dark_src}">'
+                    f'<source media="(prefers-color-scheme: light)" srcset="{light_src}">'
+                    f'<img alt="{alt}" src="{dark_src}" width="100%">'
+                    f'</picture></a>'
+                )
+                btns = []
+                if proj.get("homepage"):
+                    hp = html.escape(proj["homepage"], quote=True)
+                    site_dark = f"./assets/project-{idx}-site-{lang}-dark.svg"
+                    site_light = f"./assets/project-{idx}-site-{lang}-light.svg"
+                    site_alt = "Сайт" if lang == "ru" else "Website"
+                    btns.append(
+                        f'<a href="{hp}"><picture>'
+                        f'<source media="(prefers-color-scheme: dark)" srcset="{site_dark}">'
+                        f'<source media="(prefers-color-scheme: light)" srcset="{site_light}">'
+                        f'<img alt="{site_alt}" src="{site_dark}" height="28">'
+                        f'</picture></a>'
+                    )
+                if proj.get("release_tag") and proj.get("release_dl"):
+                    dl = html.escape(proj["release_dl"], quote=True)
+                    tag = html.escape(proj["release_tag"], quote=True)
+                    dl_dark = f"./assets/project-{idx}-dl-{lang}-dark.svg"
+                    dl_light = f"./assets/project-{idx}-dl-{lang}-light.svg"
+                    btns.append(
+                        f'<a href="{dl}"><picture>'
+                        f'<source media="(prefers-color-scheme: dark)" srcset="{dl_dark}">'
+                        f'<source media="(prefers-color-scheme: light)" srcset="{dl_light}">'
+                        f'<img alt="{tag}" src="{dl_dark}" height="28">'
+                        f'</picture></a>'
+                    )
+                inner = card
+                if btns:
+                    inner += "<br>" + "&nbsp;".join(btns)
+                cells.append(f'<td align="center" width="50%" valign="top">{inner}</td>')
+            rows.append("<tr>" + "".join(cells) + "</tr>")
+        return '<table width="100%">' + "".join(rows) + "</table>"
 
     def _replace_marker(content: str, start_tag: str, end_tag: str, inner: str) -> str:
         if start_tag not in content or end_tag not in content:
@@ -723,6 +793,16 @@ def main() -> None:
                 path = ASSETS_DIR / f"project-{idx}-{lang}-{theme}.svg"
                 path.write_text(render_project_card_svg(proj, lang, theme, idx), encoding="utf-8")
                 print(f"Wrote {path.relative_to(ROOT)}")
+                if proj.get("homepage"):
+                    site_label = "Сайт ↗" if lang == "ru" else "Site ↗"
+                    sp = ASSETS_DIR / f"project-{idx}-site-{lang}-{theme}.svg"
+                    sp.write_text(render_pill_button_svg(site_label, theme, accent=False), encoding="utf-8")
+                    print(f"Wrote {sp.relative_to(ROOT)}")
+                if proj.get("release_tag") and proj.get("release_dl"):
+                    # Only the version tag on the download button, nothing extra
+                    dp = ASSETS_DIR / f"project-{idx}-dl-{lang}-{theme}.svg"
+                    dp.write_text(render_pill_button_svg(proj["release_tag"], theme, accent=True), encoding="utf-8")
+                    print(f"Wrote {dp.relative_to(ROOT)}")
     update_readme_projects(stats["projects"])
 
 
