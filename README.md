@@ -1,21 +1,9 @@
 <div align="center">
 
 <!-- Переключатель языка RU / EN -->
-<a href="./README.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-ru-active-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/lang-ru-active-light.svg">
-    <img alt="Русский" src="./assets/lang-ru-active-dark.svg" height="36">
-  </picture>
-</a>
+<a href="https://github.com/Vaniahorosh"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/lang-ru-active-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/lang-ru-active-light.svg"><img alt="Русский" src="./assets/lang-ru-active-dark.svg" height="36"></picture></a>
 &nbsp;
-<a href="./README.en.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-en-idle-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="./assets/lang-en-idle-light.svg">
-    <img alt="English" src="./assets/lang-en-idle-dark.svg" height="36">
-  </picture>
-</a>
+<a href="https://github.com/Vaniahorosh/Vaniahorosh/blob/main/README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/lang-en-idle-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/lang-en-idle-light.svg"><img alt="English" src="./assets/lang-en-idle-dark.svg" height="36"></picture></a>
 
 <br><br>
 

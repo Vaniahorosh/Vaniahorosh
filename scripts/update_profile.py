@@ -506,9 +506,6 @@ def render_tetris_svg(stats: dict, theme_name: str) -> str:
       keyTimes="0;0.1;0.78;0.92;1" dur="{dur}" begin="{begin}" repeatCount="indefinite"/>
     {rects}
   </g>"""
-
-
-def _request_json(url: str, method: str = "GET", payload: dict | None = None) -> dict | list:
         )
 
     # Bottom subtle Tetris row-clear pulse line
