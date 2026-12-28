@@ -2,59 +2,74 @@
   <title>О себе и стек · Проекты</title>
 
   <!-- Left bento card: About -->
-  <rect x="0.5" y="0.5" width="427" height="251" rx="28" fill="#FFFFFF" stroke="#C4D8D6" stroke-width="1"/>
-  <rect x="28" y="28" width="40" height="40" rx="14" fill="#B4EFE5"/>
-  <circle cx="48" cy="48" r="8" stroke="#006A60" stroke-width="2.2" fill="none"/>
-  <circle cx="48" cy="48" r="2.5" fill="#006A60"/>
+  <rect x="0.5" y="0.5" width="427" height="251" rx="28" fill="#FFFFFF" stroke="#D3C8E8" stroke-width="1"/>
+  <!-- Small M3E background confetti -->
+  <g opacity="0.5">
+    <circle cx="378" cy="40" r="8" fill="#E8DDFE"/>
+    <rect x="334" y="28" width="16" height="16" rx="5" transform="rotate(20 342 36)" fill="#F1EBF9"/>
+    <path d="M 396 69 Q 398 74 403 76 Q 398 78 396 83 Q 394 78 389 76 Q 394 74 396 69 Z" fill="#F2DFEC"/>
+    <rect x="362" y="168" width="22" height="9" rx="4.5" transform="rotate(-14 373 172.5)" fill="#E8DDFE"/>
+  </g>
 
-  <text x="82" y="47" fill="#121E1D" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em">О себе и стек</text>
-  <text x="82" y="64" fill="#516663" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Фокус</text>
+  <rect x="28" y="28" width="40" height="40" rx="14" fill="#E8DDFE"/>
+  <circle cx="48" cy="48" r="8" stroke="#674EA7" stroke-width="2.2" fill="none"/>
+  <circle cx="48" cy="48" r="2.5" fill="#674EA7"/>
 
-  <text x="28" y="106" fill="#121E1D" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500">Пишу код и развиваю свои Android-приложения.</text>
-  <text x="28" y="129" fill="#435F5B" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Основной упор делаю на Java, понемногу</text>
-  <text x="28" y="151" fill="#435F5B" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">использую Kotlin, а также CSS для оформления.</text>
-  <text x="28" y="175" fill="#516663" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Нравится продумывать простой UI/UX-дизайн.</text>
+  <text x="82" y="47" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em">О себе и стек</text>
+  <text x="82" y="64" fill="#635877" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Фокус</text>
+
+  <text x="28" y="106" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="500">Пишу код и развиваю свои Android-приложения.</text>
+  <text x="28" y="129" fill="#5D5370" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Основной упор делаю на Java, понемногу</text>
+  <text x="28" y="151" fill="#5D5370" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">использую Kotlin, а также CSS для оформления.</text>
+  <text x="28" y="175" fill="#635877" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13.5">Нравится продумывать простой UI/UX-дизайн.</text>
 
   <!-- Bottom tonal badges -->
-  <rect x="28" y="198" width="106" height="28" rx="14" fill="#EAF3F2"/>
-  <text x="81" y="216" text-anchor="middle" fill="#121E1D" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">Java · Main</text>
+  <rect x="28" y="198" width="106" height="28" rx="14" fill="#F3EFFA"/>
+  <text x="81" y="216" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">Java · Main</text>
 
-  <rect x="142" y="198" width="90" height="28" rx="14" fill="#EAF3F2"/>
-  <text x="187" y="216" text-anchor="middle" fill="#121E1D" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">Kotlin</text>
+  <rect x="142" y="198" width="90" height="28" rx="14" fill="#F3EFFA"/>
+  <text x="187" y="216" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">Kotlin</text>
 
-  <rect x="240" y="198" width="66" height="28" rx="14" fill="#EAF3F2"/>
-  <text x="273" y="216" text-anchor="middle" fill="#121E1D" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">CSS</text>
+  <rect x="240" y="198" width="66" height="28" rx="14" fill="#F3EFFA"/>
+  <text x="273" y="216" text-anchor="middle" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">CSS</text>
 
-  <rect x="314" y="198" width="84" height="28" rx="14" fill="#D4ECE9"/>
-  <text x="356" y="216" text-anchor="middle" fill="#00201C" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">UI / UX</text>
+  <rect x="314" y="198" width="84" height="28" rx="14" fill="#E6DCF5"/>
+  <text x="356" y="216" text-anchor="middle" fill="#210E4B" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5" font-weight="600">UI / UX</text>
 
   <!-- Right bento card: Projects -->
-  <rect x="444.5" y="0.5" width="435" height="251" rx="28" fill="#FFFFFF" stroke="#C4D8D6" stroke-width="1"/>
-  <rect x="472" y="28" width="40" height="40" rx="14" fill="#B4EFE5"/>
-  <rect x="484" y="40" width="7" height="7" rx="2" fill="#006A60"/>
-  <rect x="493" y="40" width="7" height="7" rx="2" fill="#1E667A"/>
-  <rect x="484" y="49" width="7" height="7" rx="2" fill="#1E667A"/>
-  <rect x="493" y="49" width="7" height="7" rx="2" fill="#006A60"/>
+  <rect x="444.5" y="0.5" width="435" height="251" rx="28" fill="#FFFFFF" stroke="#D3C8E8" stroke-width="1"/>
+  <!-- Small M3E background confetti -->
+  <g opacity="0.5">
+    <rect x="814" y="34" width="18" height="18" rx="6" transform="rotate(-18 823 43)" fill="#E8DDFE"/>
+    <circle cx="776" cy="48" r="6" fill="#F1EBF9"/>
+    <path d="M 742 29.5 Q 743.8 34.2 748.5 36 Q 743.8 37.8 742 42.5 Q 740.2 37.8 735.5 36 Q 740.2 34.2 742 29.5 Z" fill="#F2DFEC"/>
+  </g>
 
-  <text x="526" y="47" fill="#121E1D" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em">Проекты</text>
-  <text x="526" y="64" fill="#516663" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Prime ecosystem</text>
+  <rect x="472" y="28" width="40" height="40" rx="14" fill="#E8DDFE"/>
+  <rect x="484" y="40" width="7" height="7" rx="2" fill="#674EA7"/>
+  <rect x="493" y="40" width="7" height="7" rx="2" fill="#8E4F7D"/>
+  <rect x="484" y="49" width="7" height="7" rx="2" fill="#8E4F7D"/>
+  <rect x="493" y="49" width="7" height="7" rx="2" fill="#674EA7"/>
+
+  <text x="526" y="47" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" letter-spacing="-0.02em">Проекты</text>
+  <text x="526" y="64" fill="#635877" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Prime ecosystem</text>
 
   <!-- Project 1: Prime messenger -->
-  <rect x="472" y="88" width="380" height="64" rx="20" fill="#EAF3F2" stroke="#C4D8D6" stroke-width="1"/>
-  <circle cx="502" cy="120" r="14" fill="#B4EFE5"/>
-  <text x="502" y="125" text-anchor="middle" fill="#006A60" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800">P</text>
-  <text x="528" y="116" fill="#121E1D" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700">Prime messenger</text>
-  <text x="528" y="135" fill="#516663" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Мобильная версия мессенджера</text>
-  <rect x="760" y="106" width="76" height="28" rx="14" fill="#B4EFE5"/>
-  <text x="798" y="124" text-anchor="middle" fill="#00201C" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">Android</text>
+  <rect x="472" y="88" width="380" height="64" rx="20" fill="#F3EFFA" stroke="#D3C8E8" stroke-width="1"/>
+  <circle cx="502" cy="120" r="14" fill="#E8DDFE"/>
+  <text x="502" y="125" text-anchor="middle" fill="#674EA7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="800">P</text>
+  <text x="528" y="116" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700">Prime messenger</text>
+  <text x="528" y="135" fill="#635877" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Мобильная версия мессенджера</text>
+  <rect x="760" y="106" width="76" height="28" rx="14" fill="#E8DDFE"/>
+  <text x="798" y="124" text-anchor="middle" fill="#210E4B" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">Android</text>
 
   <!-- Project 2: Prime messenger Desktop -->
-  <rect x="472" y="164" width="380" height="64" rx="20" fill="#EAF3F2" stroke="#C4D8D6" stroke-width="1"/>
-  <rect x="488" y="182" width="28" height="28" rx="9" fill="#D4ECE9"/>
-  <rect x="495" y="190" width="14" height="10" rx="2" stroke="#1E667A" stroke-width="1.8" fill="none"/>
-  <line x1="498" y1="203" x2="506" y2="203" stroke="#1E667A" stroke-width="1.8" stroke-linecap="round"/>
-  <text x="528" y="192" fill="#121E1D" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700">Prime messenger Desktop</text>
-  <text x="528" y="211" fill="#516663" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Десктопный клиент Prime messenger</text>
-  <rect x="760" y="182" width="76" height="28" rx="14" fill="#D4ECE9"/>
-  <text x="798" y="200" text-anchor="middle" fill="#00201C" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">Desktop</text>
+  <rect x="472" y="164" width="380" height="64" rx="20" fill="#F3EFFA" stroke="#D3C8E8" stroke-width="1"/>
+  <rect x="488" y="182" width="28" height="28" rx="9" fill="#E6DCF5"/>
+  <rect x="495" y="190" width="14" height="10" rx="2" stroke="#8E4F7D" stroke-width="1.8" fill="none"/>
+  <line x1="498" y1="203" x2="506" y2="203" stroke="#8E4F7D" stroke-width="1.8" stroke-linecap="round"/>
+  <text x="528" y="192" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="700">Prime messenger Desktop</text>
+  <text x="528" y="211" fill="#635877" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Десктопный клиент Prime messenger</text>
+  <rect x="760" y="182" width="76" height="28" rx="14" fill="#E6DCF5"/>
+  <text x="798" y="200" text-anchor="middle" fill="#210E4B" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5" font-weight="700">Desktop</text>
 </svg>

@@ -24,38 +24,42 @@ ASSETS_DIR = ROOT / "assets"
 
 THEMES = {
     "dark": {
-        "surface": "#131D1F",
-        "surface_high": "#1A272A",
-        "surface_highest": "#223337",
-        "outline": "#263A3E",
-        "primary": "#56DBC9",
-        "primary_container": "#004E46",
-        "on_primary_container": "#9DF5E7",
-        "secondary": "#A7C4C0",
-        "tertiary": "#7ED4E6",
-        "text": "#E4ECEB",
-        "muted": "#8DA3A0",
-        "grid_levels": ["#1A272A", "#0D4E47", "#147F74", "#27B4A5", "#65EEDD"],
-        "tetromino": ["#56DBC9", "#7ED4E6", "#27B4A5", "#9DF5E7", "#48BFC8"],
-        "badge_bg": "#1D2C30",
-        "dot_track": "#223337",
+        "surface": "#131118",
+        "surface_high": "#1C1924",
+        "surface_highest": "#262231",
+        "outline": "#322C42",
+        "primary": "#CBB5FF",
+        "primary_container": "#43316B",
+        "on_primary_container": "#EAE0FF",
+        "secondary": "#C9BED8",
+        "tertiary": "#E7B6DC",
+        "text": "#EFEAF7",
+        "muted": "#9D92B0",
+        "grid_levels": ["#1C1924", "#3B2B63", "#5F45A3", "#8E6BE0", "#CBB5FF"],
+        "tetromino": ["#CBB5FF", "#E7B6DC", "#9A7AE6", "#EAE0FF", "#B495F8"],
+        "badge_bg": "#241E30",
+        "dot_track": "#262231",
+        "deco_a": "#362758",
+        "deco_b": "#282138",
     },
     "light": {
         "surface": "#FFFFFF",
-        "surface_high": "#EAF3F2",
-        "surface_highest": "#DAE8E7",
-        "outline": "#C4D8D6",
-        "primary": "#006A60",
-        "primary_container": "#B4EFE5",
-        "on_primary_container": "#00201C",
-        "secondary": "#435F5B",
-        "tertiary": "#1E667A",
-        "text": "#121E1D",
-        "muted": "#516663",
-        "grid_levels": ["#E2EEED", "#9FE2D8", "#47C3B3", "#0D9083", "#00645A"],
-        "tetromino": ["#006A60", "#1E667A", "#0D9083", "#47C3B3", "#008275"],
-        "badge_bg": "#E1EFEF",
-        "dot_track": "#D4E4E3",
+        "surface_high": "#F3EFFA",
+        "surface_highest": "#E8E1F5",
+        "outline": "#D3C8E8",
+        "primary": "#674EA7",
+        "primary_container": "#E8DDFE",
+        "on_primary_container": "#210E4B",
+        "secondary": "#5D5370",
+        "tertiary": "#8E4F7D",
+        "text": "#1B1626",
+        "muted": "#635877",
+        "grid_levels": ["#ECE7F5", "#D2C2F7", "#A382EA", "#7450C7", "#4A2B94"],
+        "tetromino": ["#674EA7", "#8E4F7D", "#7450C7", "#A382EA", "#593D9E"],
+        "badge_bg": "#EBE4F7",
+        "dot_track": "#E4DBF3",
+        "deco_a": "#E8DDFE",
+        "deco_b": "#F1EBF9",
     },
 }
 
@@ -331,6 +335,15 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="304" viewBox="0 0 880 304" fill="none">
   <title>{html.escape(title)} — {html.escape(USERNAME)}</title>
   <rect x="0.5" y="0.5" width="879" height="303" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+  <!-- Subtle M3E background confetti shapes -->
+  <g opacity="0.45">
+    <circle cx="826" cy="186" r="10" fill="{t['deco_a']}"/>
+    <rect x="598" y="24" width="18" height="18" rx="6" transform="rotate(18 607 33)" fill="{t['deco_a']}"/>
+    <rect x="646" y="42" width="22" height="10" rx="5" transform="rotate(-14 657 47)" fill="{t['deco_b']}"/>
+    <circle cx="496" cy="34" r="6" fill="{t['deco_a']}"/>
+    <rect x="780" y="256" width="14" height="14" rx="4" transform="rotate(28 787 263)" fill="{t['deco_a']}"/>
+    <path d="M558 192 L562 200 L570 204 L562 208 L558 216 L554 208 L546 204 L554 200 Z" fill="{t['deco_a']}"/>
+  </g>
 
   <!-- Header -->
   <circle cx="44" cy="44" r="14" fill="{t['primary_container']}"/>
@@ -419,6 +432,14 @@ def render_tetris_svg(stats: dict, theme_name: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" fill="none">
   <title>GitHub Activity — Tetris</title>
   <rect x="0.5" y="0.5" width="879" height="217" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+  <!-- Subtle M3E background confetti shapes -->
+  <g opacity="0.45">
+    <rect x="556" y="26" width="14" height="14" rx="5" transform="rotate(20 563 33)" fill="{t['deco_a']}"/>
+    <circle cx="604" cy="40" r="6" fill="{t['deco_b']}"/>
+    <rect x="628" y="28" width="20" height="9" rx="4.5" transform="rotate(-16 638 32.5)" fill="{t['deco_a']}"/>
+    <circle cx="410" cy="34" r="5" fill="{t['deco_a']}"/>
+    <path d="M466 26 L469 32 L475 35 L469 38 L466 44 L463 38 L457 35 L463 32 Z" fill="{t['deco_a']}"/>
+  </g>
 
   <!-- Header -->
   <g transform="translate(32, 26)">
