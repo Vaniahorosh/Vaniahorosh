@@ -26,6 +26,8 @@
 <br><br>
 
 <!-- PROJECTS:START -->
+<a href="https://github.com/Vaniahorosh/Prime_messenger"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-0-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-0-en-light.svg"><img alt="Prime_messenger" src="./assets/project-0-en-dark.svg" width="49%"></picture></a>&nbsp;
+<a href="https://github.com/Vaniahorosh/Prime_messenger_Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-en-light.svg"><img alt="Prime_messenger_Desktop" src="./assets/project-1-en-dark.svg" width="49%"></picture></a>
 <!-- PROJECTS:END -->
 
 <br><br>
