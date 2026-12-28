@@ -223,7 +223,6 @@ def fetch_github_data() -> dict:
                 description
                 url
                 homepageUrl
-                hasPages
                 updatedAt
                 stargazerCount
                 primaryLanguage { name }
@@ -292,8 +291,6 @@ def fetch_github_data() -> dict:
                             )
                             dl_url = preferred
                         homepage = (node.get("homepageUrl") or "").strip()
-                        if not homepage and node.get("hasPages"):
-                            homepage = f"https://{USERNAME.lower()}.github.io/{node.get('name', '')}/"
                         project_nodes.append({
                             "name": node.get("name") or "",
                             "description": (node.get("description") or "").strip(),
