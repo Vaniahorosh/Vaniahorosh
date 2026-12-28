@@ -416,66 +416,57 @@
   <rect x="816.8" y="168.0" width="11.5" height="11.5" rx="3.5" fill="#ECE7F5"/>
   <g opacity="0.92">
     <animateTransform attributeName="transform" type="translate"
-      values="66.8,36;66.8,101;66.8,130;66.8,166"
-      keyTimes="0;0.34;0.7;1" dur="6.3s" begin="-4.7s" repeatCount="indefinite"/>
+      values="66.8,49;66.8,89;66.8,127;66.8,154"
+      keyTimes="0;0.34;0.7;1" dur="4.0s" begin="-0.6s" repeatCount="indefinite"/>
     <animate attributeName="opacity"
       values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="6.3s" begin="-4.7s" repeatCount="indefinite"/>
-    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="30.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/>
+      keyTimes="0;0.1;0.78;0.92;1" dur="4.0s" begin="-0.6s" repeatCount="indefinite"/>
+    <rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="15.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="0.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/>
   </g>
   <g opacity="0.92">
     <animateTransform attributeName="transform" type="translate"
-      values="246.8,44;246.8,91;246.8,126;246.8,158"
-      keyTimes="0;0.34;0.7;1" dur="4.0s" begin="-3.0s" repeatCount="indefinite"/>
+      values="156.8,50;156.8,104;156.8,135;156.8,163"
+      keyTimes="0;0.34;0.7;1" dur="6.1s" begin="-2.0s" repeatCount="indefinite"/>
     <animate attributeName="opacity"
       values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="4.0s" begin="-3.0s" repeatCount="indefinite"/>
-    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="30.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/>
+      keyTimes="0;0.1;0.78;0.92;1" dur="6.1s" begin="-2.0s" repeatCount="indefinite"/>
+    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="30.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/>
   </g>
   <g opacity="0.92">
     <animateTransform attributeName="transform" type="translate"
-      values="336.8,35;336.8,90;336.8,123;336.8,157"
-      keyTimes="0;0.34;0.7;1" dur="4.7s" begin="-3.8s" repeatCount="indefinite"/>
+      values="246.8,38;246.8,98;246.8,118;246.8,166"
+      keyTimes="0;0.34;0.7;1" dur="5.7s" begin="-3.7s" repeatCount="indefinite"/>
     <animate attributeName="opacity"
       values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="4.7s" begin="-3.8s" repeatCount="indefinite"/>
-    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="0.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="0.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/><rect x="15.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#A382EA"/>
+      keyTimes="0;0.1;0.78;0.92;1" dur="5.7s" begin="-3.7s" repeatCount="indefinite"/>
+    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="0.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="0.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="0.0" y="45.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/>
   </g>
   <g opacity="0.92">
     <animateTransform attributeName="transform" type="translate"
-      values="426.8,50;426.8,90;426.8,138;426.8,168"
-      keyTimes="0;0.34;0.7;1" dur="4.3s" begin="-3.1s" repeatCount="indefinite"/>
+      values="426.8,38;426.8,99;426.8,126;426.8,160"
+      keyTimes="0;0.34;0.7;1" dur="6.2s" begin="-1.5s" repeatCount="indefinite"/>
     <animate attributeName="opacity"
       values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="4.3s" begin="-3.1s" repeatCount="indefinite"/>
-    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#8E4F7D"/><rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#8E4F7D"/><rect x="30.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#8E4F7D"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#8E4F7D"/>
+      keyTimes="0;0.1;0.78;0.92;1" dur="6.2s" begin="-1.5s" repeatCount="indefinite"/>
+    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="0.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/>
   </g>
   <g opacity="0.92">
     <animateTransform attributeName="transform" type="translate"
-      values="516.8,43;516.8,106;516.8,132;516.8,167"
-      keyTimes="0;0.34;0.7;1" dur="7.2s" begin="-0.4s" repeatCount="indefinite"/>
+      values="516.8,35;516.8,94;516.8,135;516.8,152"
+      keyTimes="0;0.34;0.7;1" dur="5.4s" begin="-3.0s" repeatCount="indefinite"/>
     <animate attributeName="opacity"
       values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="7.2s" begin="-0.4s" repeatCount="indefinite"/>
-    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="0.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="0.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/><rect x="15.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#674EA7"/>
+      keyTimes="0;0.1;0.78;0.92;1" dur="5.4s" begin="-3.0s" repeatCount="indefinite"/>
+    <rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="30.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="0.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/>
   </g>
   <g opacity="0.92">
     <animateTransform attributeName="transform" type="translate"
-      values="606.8,41;606.8,90;606.8,130;606.8,157"
-      keyTimes="0;0.34;0.7;1" dur="6.9s" begin="-3.4s" repeatCount="indefinite"/>
+      values="606.8,41;606.8,100;606.8,137;606.8,159"
+      keyTimes="0;0.34;0.7;1" dur="5.3s" begin="-1.8s" repeatCount="indefinite"/>
     <animate attributeName="opacity"
       values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="6.9s" begin="-3.4s" repeatCount="indefinite"/>
+      keyTimes="0;0.1;0.78;0.92;1" dur="5.3s" begin="-1.8s" repeatCount="indefinite"/>
     <rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="15.0" y="15.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="15.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="0.0" y="30.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/>
-  </g>
-  <g opacity="0.92">
-    <animateTransform attributeName="transform" type="translate"
-      values="696.8,47;696.8,90;696.8,125;696.8,162"
-      keyTimes="0;0.34;0.7;1" dur="6.2s" begin="-4.2s" repeatCount="indefinite"/>
-    <animate attributeName="opacity"
-      values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="6.2s" begin="-4.2s" repeatCount="indefinite"/>
-    <rect x="0.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="15.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="30.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/><rect x="45.0" y="0.0" width="11.5" height="11.5" rx="3.5" fill="#593D9E"/>
   </g>
     <!-- Subtle clearing row highlight -->
     <rect x="30" y="168.0" width="820" height="11.5" rx="4" fill="#674EA7" opacity="0">
