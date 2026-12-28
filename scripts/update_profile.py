@@ -746,8 +746,8 @@ def update_readme_projects(projects: list[dict]) -> None:
                 idx = i + offset
                 url = html.escape(proj["url"], quote=True)
                 alt = html.escape(proj["name"], quote=True)
-                dark_src = f"./assets/project-{idx}-{lang}-dark.svg"
-                light_src = f"./assets/project-{idx}-{lang}-light.svg"
+                dark_src = f"./assets/project-{idx}-{lang}-dark.png"
+                light_src = f"./assets/project-{idx}-{lang}-light.png"
                 card = (
                     f'<a href="{url}"><picture>'
                     f'<source media="(prefers-color-scheme: dark)" srcset="{dark_src}">'
