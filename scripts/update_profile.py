@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""Generate M3E-styled auto-updating GitHub stats and Tetris activity SVGs.
+
+Uses only the Python standard library so GitHub Actions needs zero pip installs.
+Environment variables:
+  GITHUB_USERNAME  Target GitHub login (default: Vaniahorosh)
+  GITHUB_TOKEN     Optional GitHub token (recommended for GraphQL contributions)
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import html
+import json
+import os
+import pathlib
+import urllib.error
+import urllib.request
+
+USERNAME = os.environ.get("GITHUB_USERNAME", "Vaniahorosh").strip() or "Vaniahorosh"
+TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+ASSETS_DIR = ROOT / "assets"
+
+THEMES = {
+    "dark": {
+        "surface": "#131D1F",
+        "surface_high": "#1A272A",
+        "surface_highest": "#223337",
+        "outline": "#263A3E",
+        "primary": "#56DBC9",
+        "primary_container": "#004E46",
+        "on_primary_container": "#9DF5E7",
+        "secondary": "#A7C4C0",
+        "tertiary": "#7ED4E6",
+        "text": "#E4ECEB",
+        "muted": "#8DA3A0",
+        "grid_levels": ["#1A272A", "#0D4E47", "#147F74", "#27B4A5", "#65EEDD"],
+        "tetromino": ["#56DBC9", "#7ED4E6", "#27B4A5", "#9DF5E7", "#48BFC8"],
+        "badge_bg": "#1D2C30",
+        "dot_track": "#223337",
+    },
+    "light": {
+        "surface": "#FFFFFF",
+        "surface_high": "#EAF3F2",
+        "surface_highest": "#DAE8E7",
+        "outline": "#C4D8D6",
+        "primary": "#006A60",
+        "primary_container": "#B4EFE5",
+        "on_primary_container": "#00201C",
+        "secondary": "#435F5B",
+        "tertiary": "#1E667A",
+        "text": "#121E1D",
+        "muted": "#516663",
+        "grid_levels": ["#E2EEED", "#9FE2D8", "#47C3B3", "#0D9083", "#00645A"],
+        "tetromino": ["#006A60", "#1E667A", "#0D9083", "#47C3B3", "#008275"],
+        "badge_bg": "#E1EFEF",
+        "dot_track": "#D4E4E3",
+    },
+}
+
+LANG_COLORS = {
+    "Java": "#F09E54",
+    "Kotlin": "#B28CFF",
+    "CSS": "#56B6E8",
+    "HTML": "#F07A60",
+    "JavaScript": "#E8D366",
+    "TypeScript": "#58A6F0",
+    "Python": "#67B98A",
+    "C++": "#E38AB5",
+    "C#": "#89C97E",
+    "Shell": "#78C2A4",
+}
+
+FONT_SANS = "'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
+FONT_MONO = "'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace"
+
+
+def _request_json(url: str, method: str = "GET", payload: dict | None = None) -> dict | list:
+    headers = {
+        "User-Agent": f"{USERNAME}-profile-updater",
+        "Accept": "application/vnd.github+json",
+    }
+    if TOKEN:
+        headers["Authorization"] = f"Bearer {TOKEN}"
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    if data is not None:
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        return json.loads(resp.read().decode("utf-8"))
+
+
+def fetch_github_data() -> dict:
+    """Fetch profile stats, language breakdown, and contribution calendar."""
+    fallback_calendar = build_fallback_calendar()
+    stats = {
+        "public_repos": 0,
+        "stars": 0,
+        "followers": 0,
+        "commits_year": 0,
+        "current_streak": 0,
+        "languages": [
+            {"name": "Java", "pct": 58},
+            {"name": "Kotlin", "pct": 24},
+            {"name": "CSS", "pct": 18},
+        ],
+        "calendar": fallback_calendar,
+        "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y · %H:%M UTC"),
+        "live": False,
+    }
+
+    # 1. Try GraphQL (works best in GitHub Actions with GITHUB_TOKEN)
+    if TOKEN:
+        query = """
+        query($login: String!) {
+          user(login: $login) {
+            followers { totalCount }
+            repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
+              totalCount
+              nodes {
+                stargazerCount
+                languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
+                  edges {
+                    size
+                    node { name }
+                  }
+                }
+              }
+            }
+            contributionsCollection {
+              totalCommitContributions
+              restrictedContributionsCount
+              contributionCalendar {
+                totalContributions
+                weeks {
+                  contributionDays {
+                    date
+                    contributionCount
+                    contributionLevel
+                  }
+                }
+              }
+            }
+          }
+        }
+        """
+        try:
+            res = _request_json(
+                "https://api.github.com/graphql",
+                method="POST",
+                payload={"query": query, "variables": {"login": USERNAME}},
+            )
+            user = (res.get("data") or {}).get("user")
+            if user:
+                stats["followers"] = user["followers"]["totalCount"]
+                repos = user["repositories"]
+                stats["public_repos"] = repos["totalCount"]
+                stars = 0
+                lang_bytes: dict[str, int] = {}
+                for node in repos.get("nodes") or []:
+                    stars += int(node.get("stargazerCount") or 0)
+                    for edge in (node.get("languages") or {}).get("edges") or []:
+                        name = edge["node"]["name"]
+                        lang_bytes[name] = lang_bytes.get(name, 0) + int(edge["size"] or 0)
+                stats["stars"] = stars
+                if lang_bytes:
+                    stats["languages"] = normalize_languages(lang_bytes)
+
+                cc = user["contributionsCollection"]
+                cal = cc["contributionCalendar"]
+                stats["commits_year"] = int(cal.get("totalContributions") or 0)
+                weeks = cal.get("weeks") or []
+                if weeks:
+                    stats["calendar"] = parse_graphql_calendar(weeks)
+                    stats["current_streak"] = compute_streak(weeks)
+                stats["live"] = True
+                return stats
+        except (urllib.error.URLError, KeyError, ValueError, TimeoutError) as exc:
+            print(f"[warn] GraphQL fetch failed: {exc}")
+
+    # 2. Fallback to public REST API (no token needed)
+    try:
+        user = _request_json(f"https://api.github.com/users/{USERNAME}")
+        stats["public_repos"] = int(user.get("public_repos") or 0)
+        stats["followers"] = int(user.get("followers") or 0)
+        repos = _request_json(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&type=owner")
+        if isinstance(repos, list):
+            stats["stars"] = sum(int(r.get("stargazers_count") or 0) for r in repos if not r.get("fork"))
+            lang_counts: dict[str, int] = {}
+            for r in repos:
+                if not r.get("fork") and r.get("language"):
+                    lang = r["language"]
+                    lang_counts[lang] = lang_counts.get(lang, 0) + 1
+            if lang_counts:
+                stats["languages"] = normalize_languages(lang_counts)
+        stats["live"] = True
+    except (urllib.error.URLError, KeyError, ValueError, TimeoutError) as exc:
+        print(f"[warn] REST fetch failed: {exc}")
+
+    return stats
+
+
+def normalize_languages(raw: dict[str, int], top_n: int = 4) -> list[dict]:
+    items = sorted(raw.items(), key=lambda kv: kv[1], reverse=True)[:top_n]
+    total = sum(v for _, v in items) or 1
+    out = []
+    running = 0
+    for idx, (name, value) in enumerate(items):
+        if idx == len(items) - 1:
+            pct = max(0, 100 - running)
+        else:
+            pct = round(value * 100 / total)
+            running += pct
+        out.append({"name": name, "pct": pct})
+    return out
+
+
+def parse_graphql_calendar(weeks: list[dict]) -> list[list[int]]:
+    level_map = {
+        "NONE": 0,
+        "FIRST_QUARTILE": 1,
+        "SECOND_QUARTILE": 2,
+        "THIRD_QUARTILE": 3,
+        "FOURTH_QUARTILE": 4,
+    }
+    grid: list[list[int]] = []
+    for week in weeks[-52:]:
+        col = [level_map.get(day.get("contributionLevel", "NONE"), 0) for day in week.get("contributionDays") or []]
+        while len(col) < 7:
+            col.append(0)
+        grid.append(col[:7])
+    return grid
+
+
+def compute_streak(weeks: list[dict]) -> int:
+    days = [d for w in weeks for d in (w.get("contributionDays") or [])]
+    if not days:
+        return 0
+    streak = 0
+    idx = len(days) - 1
+    if days[idx].get("contributionCount", 0) == 0 and idx > 0:
+        idx -= 1
+    while idx >= 0 and days[idx].get("contributionCount", 0) > 0:
+        streak += 1
+        idx -= 1
+    return streak
+
+
+def build_fallback_calendar() -> list[list[int]]:
+    """Deterministic pattern used only when offline / before first Action run."""
+    grid: list[list[int]] = []
+    for w in range(52):
+        col = []
+        for d in range(7):
+            seed = (w * 13 + d * 7 + (w // 4) * 3) % 19
+            if seed in (0, 2, 5, 8, 11, 14):
+                col.append(0)
+            elif seed in (1, 3, 7):
+                col.append(1)
+            elif seed in (4, 9, 13):
+                col.append(2)
+            elif seed in (6, 12, 16):
+                col.append(3)
+            else:
+                col.append(4)
+        grid.append(col)
+    return grid
+
+
+def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
+    t = THEMES[theme_name]
+    is_ru = lang == "ru"
+
+    title = "Живая статистика" if is_ru else "Live overview"
+    subtitle = "Автообновление каждые 6 часов" if is_ru else "Auto-updated every 6 hours"
+    lbl_repos = "Репозитории" if is_ru else "Repositories"
+    lbl_commits = "Контрибуции / год" if is_ru else "Contributions / yr"
+    lbl_stars = "Звёзды" if is_ru else "Stars"
+    lbl_followers = "Подписчики" if is_ru else "Followers"
+    lbl_langs = "Распределение языков" if is_ru else "Top languages"
+    lbl_streak = f"Серия: {stats['current_streak']} дн." if is_ru else f"Streak: {stats['current_streak']} d"
+    lbl_updated = f"Обновлено · {stats['updated_at']}" if is_ru else f"Updated · {stats['updated_at']}"
+
+    # Metric tiles
+    metrics = [
+        (lbl_repos, str(stats["public_repos"])),
+        (lbl_commits, str(stats["commits_year"])),
+        (lbl_stars, str(stats["stars"])),
+        (lbl_followers, str(stats["followers"])),
+    ]
+    tiles_svg = []
+    for i, (label, val) in enumerate(metrics):
+        x = 32 + i * 206
+        tiles_svg.append(
+            f"""
+  <rect x="{x}" y="86" width="194" height="84" rx="22" fill="{t['surface_high']}"/>
+  <text x="{x + 20}" y="128" fill="{t['text']}" font-family="{FONT_MONO}" font-size="28" font-weight="700">{html.escape(val)}</text>
+  <text x="{x + 20}" y="152" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12.5" font-weight="500">{html.escape(label)}</text>"""
+        )
+
+    # Stacked tonal language bar (M3E pill bar)
+    bar_x, bar_y, bar_w, bar_h = 32, 224, 816, 16
+    bar_segments = []
+    legend_items = []
+    cursor = bar_x
+    langs = stats["languages"]
+    gap = 4
+    usable_w = bar_w - gap * max(0, len(langs) - 1)
+
+    for idx, item in enumerate(langs):
+        name = item["name"]
+        pct = max(0, int(item["pct"]))
+        color = LANG_COLORS.get(name, t["primary"])
+        seg_w = max(14, round(usable_w * pct / 100)) if pct > 0 else 0
+        if idx == len(langs) - 1:
+            seg_w = max(0, bar_x + bar_w - cursor)
+        if seg_w > 0:
+            bar_segments.append(
+                f'  <rect x="{cursor}" y="{bar_y}" width="{seg_w}" height="{bar_h}" rx="8" fill="{color}"/>'
+            )
+            cursor += seg_w + gap
+        lx = 32 + idx * 170
+        legend_items.append(
+            f"""
+  <circle cx="{lx + 6}" cy="264" r="5.5" fill="{color}"/>
+  <text x="{lx + 19}" y="268" fill="{t['text']}" font-family="{FONT_SANS}" font-size="13" font-weight="600">{html.escape(name)}</text>
+  <text x="{lx + 19 + len(name) * 7.6 + 10}" y="268" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="12">{pct}%</text>"""
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="304" viewBox="0 0 880 304" fill="none">
+  <title>{html.escape(title)} — {html.escape(USERNAME)}</title>
+  <rect x="0.5" y="0.5" width="879" height="303" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+
+  <!-- Header -->
+  <circle cx="44" cy="44" r="14" fill="{t['primary_container']}"/>
+  <circle cx="44" cy="44" r="5" fill="{t['primary']}">
+    <animate attributeName="r" values="4.5;6.2;4.5" dur="2.6s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.65;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="69" y="42" fill="{t['text']}" font-family="{FONT_SANS}" font-size="18" font-weight="700" letter-spacing="-0.02em">{html.escape(title)}</text>
+  <text x="69" y="59" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12">{html.escape(subtitle)}</text>
+
+  <!-- Streak pill -->
+  <rect x="708" y="28" width="140" height="32" rx="16" fill="{t['primary_container']}"/>
+  <text x="778" y="48.5" text-anchor="middle" fill="{t['on_primary_container']}" font-family="{FONT_MONO}" font-size="12" font-weight="600">{html.escape(lbl_streak)}</text>
+
+  <!-- Metric bento tiles -->{"".join(tiles_svg)}
+
+  <!-- Languages -->
+  <text x="32" y="210" fill="{t['text']}" font-family="{FONT_SANS}" font-size="14" font-weight="600">{html.escape(lbl_langs)}</text>
+  <text x="848" y="210" text-anchor="end" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="11.5">{html.escape(lbl_updated)}</text>
+  <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="8" fill="{t['dot_track']}"/>
+{chr(10).join(bar_segments)}
+{"".join(legend_items)}
+</svg>
+"""
+
+
+def render_tetris_svg(stats: dict, theme_name: str) -> str:
+    """Render an M3E-styled animated Tetris contribution graph SVG."""
+    t = THEMES[theme_name]
+    grid = stats["calendar"]
+    cols = len(grid)
+    rows = 7
+    cell = 11.5
+    gap = 3.5
+    pitch = cell + gap  # 15px
+    grid_w = cols * pitch - gap
+    origin_x = round((880 - grid_w) / 2, 1)
+    origin_y = 78
+
+    # Base contribution cells
+    cells = []
+    for w in range(cols):
+        for d in range(rows):
+            lvl = grid[w][d]
+            x = round(origin_x + w * pitch, 1)
+            y = round(origin_y + d * pitch, 1)
+            fill = t["grid_levels"][max(0, min(4, lvl))]
+            cells.append(f'  <rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{fill}"/>')
+
+    # Falling M3E tetromino pieces (pure SMIL animation so it runs inside GitHub <img>)
+    pieces = [
+        # (col, blocks, color_idx, duration, begin)
+        (6, [(0, 0), (1, 0), (2, 0), (1, 1)], 0, "5.2s", "0s"),      # T-piece
+        (16, [(0, 0), (0, 1), (0, 2), (1, 2)], 1, "6.4s", "-1.8s"),  # L-piece
+        (26, [(0, 0), (1, 0), (2, 0), (3, 0)], 4, "4.9s", "-0.9s"),  # I-piece
+        (37, [(0, 0), (1, 0), (1, 1), (2, 1)], 2, "5.8s", "-2.7s"),  # Z-piece
+        (46, [(0, 0), (1, 0), (0, 1), (1, 1)], 3, "6.1s", "-3.4s"),  # O-piece
+    ]
+    falling_svg = []
+    for col, blocks, c_idx, dur, begin in pieces:
+        color = t["tetromino"][c_idx]
+        px = round(origin_x + col * pitch, 1)
+        rects = "".join(
+            f'<rect x="{bx * pitch}" y="{by * pitch}" width="{cell}" height="{cell}" rx="3.5" fill="{color}"/>'
+            for bx, by in blocks
+        )
+        falling_svg.append(
+            f"""  <g opacity="0.92">
+    <animateTransform attributeName="transform" type="translate"
+      values="{px},{origin_y - 34};{px},{origin_y + 18};{px},{origin_y + 52};{px},{origin_y + 82}"
+      keyTimes="0;0.35;0.72;1" dur="{dur}" begin="{begin}" repeatCount="indefinite"/>
+    <animate attributeName="opacity"
+      values="0;0.96;0.96;0.2;0"
+      keyTimes="0;0.1;0.78;0.92;1" dur="{dur}" begin="{begin}" repeatCount="indefinite"/>
+    {rects}
+  </g>"""
+        )
+
+    # Bottom subtle Tetris row-clear pulse line
+    legend_cells = []
+    for i, fill in enumerate(t["grid_levels"]):
+        lx = 718 + i * 16
+        legend_cells.append(f'  <rect x="{lx}" y="35" width="11" height="11" rx="3" fill="{fill}"/>')
+
+    # Decorative M3E mini-piece icon on the left
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" fill="none">
+  <title>GitHub Activity — Tetris</title>
+  <rect x="0.5" y="0.5" width="879" height="217" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+
+  <!-- Header -->
+  <g transform="translate(32, 26)">
+    <rect x="0" y="10" width="10" height="10" rx="3" fill="{t['primary']}"/>
+    <rect x="12" y="10" width="10" height="10" rx="3" fill="{t['tertiary']}"/>
+    <rect x="24" y="10" width="10" height="10" rx="3" fill="{t['primary']}"/>
+    <rect x="12" y="-2" width="10" height="10" rx="3" fill="{t['primary_container']}" stroke="{t['primary']}" stroke-width="1.2"/>
+  </g>
+  <text x="80" y="42" fill="{t['text']}" font-family="{FONT_SANS}" font-size="18" font-weight="700" letter-spacing="-0.02em">Activity Tetris</text>
+  <text x="80" y="59" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12">@{html.escape(USERNAME)} · {stats['commits_year']} contributions</text>
+
+  <!-- Legend -->
+  <text x="708" y="44.5" text-anchor="end" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="11.5">Less</text>
+{chr(10).join(legend_cells)}
+  <text x="808" y="44.5" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="11.5">More</text>
+
+  <!-- Playfield container -->
+  <rect x="28" y="68" width="824" height="122" rx="18" fill="{t['surface_high']}" opacity="0.55"/>
+  <clipPath id="tetris-clip">
+    <rect x="30" y="70" width="820" height="118" rx="16"/>
+  </clipPath>
+
+  <g clip-path="url(#tetris-clip)">
+{chr(10).join(cells)}
+{chr(10).join(falling_svg)}
+    <!-- Subtle clearing row highlight -->
+    <rect x="30" y="{origin_y + 6 * pitch}" width="820" height="{cell}" rx="4" fill="{t['primary']}" opacity="0">
+      <animate attributeName="opacity" values="0;0;0.38;0;0" keyTimes="0;0.68;0.76;0.86;1" dur="5.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <text x="440" y="204" text-anchor="middle" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="10.5">● auto-synced contribution grid · tetromino mode</text>
+</svg>
+"""
+
+
+def main() -> None:
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    stats = fetch_github_data()
+    print(f"Fetched data for {USERNAME} (live={stats['live']}, repos={stats['public_repos']}, commits={stats['commits_year']})")
+
+    for lang in ("ru", "en"):
+        for theme in ("dark", "light"):
+            path = ASSETS_DIR / f"stats-{lang}-{theme}.svg"
+            path.write_text(render_stats_svg(stats, lang, theme), encoding="utf-8")
+            print(f"Wrote {path.relative_to(ROOT)}")
+
+    for theme in ("dark", "light"):
+        path = ASSETS_DIR / f"tetris-{theme}.svg"
+        path.write_text(render_tetris_svg(stats, theme), encoding="utf-8")
+        print(f"Wrote {path.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()

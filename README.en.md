@@ -1,0 +1,56 @@
+<div align="center">
+
+<!-- Language switcher RU / EN -->
+<a href="./README.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-ru-idle-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/lang-ru-idle-light.svg">
+    <img alt="Русский" src="./assets/lang-ru-idle-dark.svg" height="36">
+  </picture>
+</a>
+&nbsp;
+<a href="./README.en.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/lang-en-active-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/lang-en-active-light.svg">
+    <img alt="English" src="./assets/lang-en-active-dark.svg" height="36">
+  </picture>
+</a>
+
+<br><br>
+
+<!-- Hero card M3E -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-en-light.svg">
+  <img alt="Hi, I'm Ivan (Vaniahorosh)" src="./assets/hero-en-dark.svg" width="100%">
+</picture>
+
+<br><br>
+
+<!-- Bento cards: stack + Prime messenger projects -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-en-light.svg">
+  <img alt="Stack and projects" src="./assets/about-en-dark.svg" width="100%">
+</picture>
+
+<br><br>
+
+<!-- Auto-updating stats card -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-en-light.svg">
+  <img alt="Live GitHub stats" src="./assets/stats-en-dark.svg" width="100%">
+</picture>
+
+<br><br>
+
+<!-- Animated Tetris contribution activity -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tetris-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tetris-light.svg">
+  <img alt="Tetris GitHub contribution activity" src="./assets/tetris-dark.svg" width="100%">
+</picture>
+
+</div>
