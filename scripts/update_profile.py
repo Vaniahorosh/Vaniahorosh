@@ -101,76 +101,76 @@ def _scallop_path(outer: float, inner: float, lobes: int) -> str:
 
 
 def _m3e_bg_shapes_stats(t: dict) -> str:
-    """Strictly official Material 3 Expressive animated background shapes."""
+    """Strictly official Material 3 Expressive animated background shapes (nested <g>, no additive=sum)."""
     cookie4 = _scallop_path(12, 7.6, 4)
     cookie6 = _scallop_path(13, 9.5, 6)
     softburst = _scallop_path(12, 8.2, 10)
     sunny = _scallop_path(10, 7.2, 8)
     return f"""  <!-- Official M3E animated background shapes -->
-  <g opacity="0.52">
-    <g transform="translate(506, 36)">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="34s" repeatCount="indefinite" additive="sum"/>
+  <g opacity="0.62">
+    <g transform="translate(506, 36)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
       <path d="{cookie6}" fill="{t['deco_a']}"/>
-    </g>
-    <g transform="translate(588, 42)">
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="6.4s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(588, 42)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="3.8s" repeatCount="indefinite"/>
       <path d="{cookie4}" fill="{t['deco_b']}"/>
-    </g>
-    <g transform="translate(658, 32)">
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="28s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(658, 32)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
       <path d="{softburst}" fill="{t['deco_a']}"/>
-    </g>
-    <g transform="translate(454, 198)">
-      <animateTransform attributeName="transform" type="translate" values="0,0;4,-4;0,0" dur="7.2s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(454, 198)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;5,-5;0,0" dur="4.4s" repeatCount="indefinite"/>
       <rect x="-13" y="-6" width="26" height="12" rx="6" transform="rotate(-14)" fill="{t['deco_b']}"/>
-    </g>
-    <g transform="translate(546, 204)">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(546, 204)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
       <path d="{sunny}" fill="{t['deco_a']}"/>
-    </g>
-    <g transform="translate(824, 192)">
-      <animateTransform attributeName="transform" type="translate" values="0,0;-3,4;0,0" dur="6.8s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(824, 192)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;-4,5;0,0" dur="4.1s" repeatCount="indefinite"/>
       <rect x="-9" y="-9" width="18" height="18" rx="5" transform="rotate(45)" fill="{t['deco_a']}"/>
-    </g>
-    <g transform="translate(766, 266)">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(766, 266)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
       <path d="{cookie4}" fill="{t['deco_b']}"/>
-    </g>
-    <g transform="translate(612, 268)">
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="5.8s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(612, 268)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="3.6s" repeatCount="indefinite"/>
       <path d="M-9 8 V-1 A9 9 0 0 1 9 -1 V8 Z" fill="{t['deco_a']}"/>
-    </g>
+    </g></g>
   </g>"""
 
 
 def _m3e_bg_shapes_tetris(t: dict) -> str:
-    """Strictly official Material 3 Expressive animated background shapes."""
+    """Strictly official Material 3 Expressive animated background shapes (nested <g>, no additive=sum)."""
     cookie6 = _scallop_path(11, 8, 6)
     cookie4 = _scallop_path(10, 6.2, 4)
     softburst = _scallop_path(10, 6.8, 10)
     sunny = _scallop_path(9.5, 6.8, 8)
     return f"""  <!-- Official M3E animated background shapes -->
-  <g opacity="0.52">
-    <g transform="translate(418, 36)">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="32s" repeatCount="indefinite" additive="sum"/>
+  <g opacity="0.62">
+    <g transform="translate(418, 36)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
       <path d="{cookie6}" fill="{t['deco_a']}"/>
-    </g>
-    <g transform="translate(476, 32)">
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,4;0,0" dur="6.2s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(476, 32)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,5;0,0" dur="3.8s" repeatCount="indefinite"/>
       <path d="{cookie4}" fill="{t['deco_b']}"/>
-    </g>
-    <g transform="translate(534, 40)">
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="26s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(534, 40)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="11s" repeatCount="indefinite"/>
       <path d="{softburst}" fill="{t['deco_a']}"/>
-    </g>
-    <g transform="translate(592, 30)">
-      <animateTransform attributeName="transform" type="translate" values="0,0;3,-3;0,0" dur="7.0s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(592, 30)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;4,-4;0,0" dur="4.2s" repeatCount="indefinite"/>
       <rect x="-12" y="-5" width="24" height="10" rx="5" transform="rotate(-12)" fill="{t['deco_a']}"/>
-    </g>
-    <g transform="translate(646, 40)">
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite" additive="sum"/>
+    </g></g>
+    <g transform="translate(646, 40)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
       <path d="{sunny}" fill="{t['deco_b']}"/>
-    </g>
+    </g></g>
   </g>"""
 
 
