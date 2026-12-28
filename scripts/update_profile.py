@@ -40,8 +40,8 @@ THEMES = {
         "tetromino": ["#CBB5FF", "#E7B6DC", "#9A7AE6", "#EAE0FF", "#B495F8"],
         "badge_bg": "#241E30",
         "dot_track": "#262231",
-        "deco_a": "#362758",
-        "deco_b": "#282138",
+        "deco_a": "#533E87",
+        "deco_b": "#3D2E66",
     },
     "light": {
         "surface": "#FFFFFF",
@@ -59,8 +59,8 @@ THEMES = {
         "tetromino": ["#674EA7", "#8E4F7D", "#7450C7", "#A382EA", "#593D9E"],
         "badge_bg": "#EBE4F7",
         "dot_track": "#E4DBF3",
-        "deco_a": "#E8DDFE",
-        "deco_b": "#F1EBF9",
+        "deco_a": "#D6C6FA",
+        "deco_b": "#E4D9FC",
     },
 }
 
@@ -101,74 +101,74 @@ def _scallop_path(outer: float, inner: float, lobes: int) -> str:
 
 
 def _m3e_bg_shapes_stats(t: dict) -> str:
-    """Strictly official Material 3 Expressive animated background shapes (nested <g>, no additive=sum)."""
-    cookie4 = _scallop_path(12, 7.6, 4)
-    cookie6 = _scallop_path(13, 9.5, 6)
-    softburst = _scallop_path(12, 8.2, 10)
-    sunny = _scallop_path(10, 7.2, 8)
+    """Strictly official Material 3 Expressive animated background shapes (visible, nested <g>)."""
+    cookie4 = _scallop_path(13, 8.2, 4)
+    cookie6 = _scallop_path(14, 10.2, 6)
+    softburst = _scallop_path(13, 8.8, 10)
+    sunny = _scallop_path(11.5, 8.2, 8)
     return f"""  <!-- Official M3E animated background shapes -->
-  <g opacity="0.62">
-    <g transform="translate(506, 36)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+  <g opacity="0.82">
+    <g transform="translate(492, 42)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
       <path d="{cookie6}" fill="{t['deco_a']}"/>
     </g></g>
-    <g transform="translate(588, 42)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="3.8s" repeatCount="indefinite"/>
+    <g transform="translate(566, 42)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="3.0s" repeatCount="indefinite"/>
       <path d="{cookie4}" fill="{t['deco_b']}"/>
     </g></g>
-    <g transform="translate(658, 32)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
+    <g transform="translate(646, 40)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
       <path d="{softburst}" fill="{t['deco_a']}"/>
     </g></g>
-    <g transform="translate(454, 198)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;5,-5;0,0" dur="4.4s" repeatCount="indefinite"/>
-      <rect x="-13" y="-6" width="26" height="12" rx="6" transform="rotate(-14)" fill="{t['deco_b']}"/>
+    <g transform="translate(476, 196)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;7,-6;0,0" dur="3.4s" repeatCount="indefinite"/>
+      <rect x="-14" y="-6.5" width="28" height="13" rx="6.5" transform="rotate(-14)" fill="{t['deco_b']}"/>
     </g></g>
-    <g transform="translate(546, 204)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
+    <g transform="translate(566, 198)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
       <path d="{sunny}" fill="{t['deco_a']}"/>
     </g></g>
-    <g transform="translate(824, 192)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;-4,5;0,0" dur="4.1s" repeatCount="indefinite"/>
-      <rect x="-9" y="-9" width="18" height="18" rx="5" transform="rotate(45)" fill="{t['deco_a']}"/>
+    <g transform="translate(816, 196)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;-6,6;0,0" dur="3.2s" repeatCount="indefinite"/>
+      <rect x="-9.5" y="-9.5" width="19" height="19" rx="5" transform="rotate(45)" fill="{t['deco_a']}"/>
     </g></g>
     <g transform="translate(766, 266)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/>
       <path d="{cookie4}" fill="{t['deco_b']}"/>
     </g></g>
-    <g transform="translate(612, 268)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="3.6s" repeatCount="indefinite"/>
-      <path d="M-9 8 V-1 A9 9 0 0 1 9 -1 V8 Z" fill="{t['deco_a']}"/>
+    <g transform="translate(620, 268)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="2.9s" repeatCount="indefinite"/>
+      <path d="M-10 8 V-2 A10 10 0 0 1 10 -2 V8 Z" fill="{t['deco_a']}"/>
     </g></g>
   </g>"""
 
 
 def _m3e_bg_shapes_tetris(t: dict) -> str:
-    """Strictly official Material 3 Expressive animated background shapes (nested <g>, no additive=sum)."""
-    cookie6 = _scallop_path(11, 8, 6)
-    cookie4 = _scallop_path(10, 6.2, 4)
-    softburst = _scallop_path(10, 6.8, 10)
-    sunny = _scallop_path(9.5, 6.8, 8)
+    """Strictly official Material 3 Expressive animated background shapes (visible, nested <g>)."""
+    cookie6 = _scallop_path(12.5, 9, 6)
+    cookie4 = _scallop_path(11.5, 7.2, 4)
+    softburst = _scallop_path(11.5, 7.8, 10)
+    sunny = _scallop_path(10.5, 7.5, 8)
     return f"""  <!-- Official M3E animated background shapes -->
-  <g opacity="0.62">
-    <g transform="translate(418, 36)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
+  <g opacity="0.82">
+    <g transform="translate(418, 38)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
       <path d="{cookie6}" fill="{t['deco_a']}"/>
     </g></g>
-    <g transform="translate(476, 32)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,5;0,0" dur="3.8s" repeatCount="indefinite"/>
+    <g transform="translate(476, 36)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,7;0,0" dur="3.0s" repeatCount="indefinite"/>
       <path d="{cookie4}" fill="{t['deco_b']}"/>
     </g></g>
     <g transform="translate(534, 40)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="11s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
       <path d="{softburst}" fill="{t['deco_a']}"/>
     </g></g>
-    <g transform="translate(592, 30)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;4,-4;0,0" dur="4.2s" repeatCount="indefinite"/>
-      <rect x="-12" y="-5" width="24" height="10" rx="5" transform="rotate(-12)" fill="{t['deco_a']}"/>
+    <g transform="translate(592, 34)"><g>
+      <animateTransform attributeName="transform" type="translate" values="0,0;6,-5;0,0" dur="3.3s" repeatCount="indefinite"/>
+      <rect x="-13" y="-5.5" width="26" height="11" rx="5.5" transform="rotate(-12)" fill="{t['deco_a']}"/>
     </g></g>
     <g transform="translate(646, 40)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
       <path d="{sunny}" fill="{t['deco_b']}"/>
     </g></g>
   </g>"""

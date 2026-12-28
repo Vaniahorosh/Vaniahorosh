@@ -4,26 +4,26 @@
   <!-- Left bento card: About -->
   <rect x="0.5" y="0.5" width="427" height="251" rx="28" fill="#131118" stroke="#322C42" stroke-width="1"/>
   <!-- Official M3E animated background shapes -->
-  <g opacity="0.62">
+  <g opacity="0.82">
     <g transform="translate(382, 42)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
-      <path d="M -2.38 -10.62 Q 0 -13 2.38 -10.62 Q 4.75 -8.23 8 -7.36 Q 11.26 -6.5 10.38 -3.25 Q 9.5 0 10.38 3.25 Q 11.26 6.5 8 7.36 Q 4.75 8.23 2.38 10.62 Q 0 13 -2.38 10.62 Q -4.75 8.23 -8 7.36 Q -11.26 6.5 -10.38 3.25 Q -9.5 0 -10.38 -3.25 Q -11.26 -6.5 -8 -7.36 Q -4.75 -8.23 -2.38 -10.62 Z" fill="#362758"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="9s" repeatCount="indefinite"/>
+      <path d="M -2.38 -10.62 Q 0 -13 2.38 -10.62 Q 4.75 -8.23 8 -7.36 Q 11.26 -6.5 10.38 -3.25 Q 9.5 0 10.38 3.25 Q 11.26 6.5 8 7.36 Q 4.75 8.23 2.38 10.62 Q 0 13 -2.38 10.62 Q -4.75 8.23 -8 7.36 Q -11.26 6.5 -10.38 3.25 Q -9.5 0 -10.38 -3.25 Q -11.26 -6.5 -8 -7.36 Q -4.75 -8.23 -2.38 -10.62 Z" fill="#533E87"/>
     </g></g>
     <g transform="translate(334, 38)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="3.8s" repeatCount="indefinite"/>
-      <path d="M -2.68 -8.68 Q 0 -12 2.68 -8.68 Q 5.37 -5.37 8.68 -2.68 Q 12 0 8.68 2.68 Q 5.37 5.37 2.68 8.68 Q 0 12 -2.68 8.68 Q -5.37 5.37 -8.68 2.68 Q -12 0 -8.68 -2.68 Q -5.37 -5.37 -2.68 -8.68 Z" fill="#282138"/>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="3.0s" repeatCount="indefinite"/>
+      <path d="M -2.68 -8.68 Q 0 -12 2.68 -8.68 Q 5.37 -5.37 8.68 -2.68 Q 12 0 8.68 2.68 Q 5.37 5.37 2.68 8.68 Q 0 12 -2.68 8.68 Q -5.37 5.37 -8.68 2.68 Q -12 0 -8.68 -2.68 Q -5.37 -5.37 -2.68 -8.68 Z" fill="#3D2E66"/>
     </g></g>
     <g transform="translate(392, 88)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
-      <path d="M -1.2 -9.46 Q 0 -11.5 1.2 -9.46 Q 2.41 -7.42 4.58 -8.36 Q 6.76 -9.3 6.54 -6.94 Q 6.31 -4.58 8.62 -4.06 Q 10.94 -3.55 9.37 -1.78 Q 7.8 0 9.37 1.78 Q 10.94 3.55 8.62 4.06 Q 6.31 4.58 6.54 6.94 Q 6.76 9.3 4.58 8.36 Q 2.41 7.42 1.2 9.46 Q 0 11.5 -1.2 9.46 Q -2.41 7.42 -4.58 8.36 Q -6.76 9.3 -6.54 6.94 Q -6.31 4.58 -8.62 4.06 Q -10.94 3.55 -9.37 1.78 Q -7.8 0 -9.37 -1.78 Q -10.94 -3.55 -8.62 -4.06 Q -6.31 -4.58 -6.54 -6.94 Q -6.76 -9.3 -4.58 -8.36 Q -2.41 -7.42 -1.2 -9.46 Z" fill="#362758"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
+      <path d="M -1.2 -9.46 Q 0 -11.5 1.2 -9.46 Q 2.41 -7.42 4.58 -8.36 Q 6.76 -9.3 6.54 -6.94 Q 6.31 -4.58 8.62 -4.06 Q 10.94 -3.55 9.37 -1.78 Q 7.8 0 9.37 1.78 Q 10.94 3.55 8.62 4.06 Q 6.31 4.58 6.54 6.94 Q 6.76 9.3 4.58 8.36 Q 2.41 7.42 1.2 9.46 Q 0 11.5 -1.2 9.46 Q -2.41 7.42 -4.58 8.36 Q -6.76 9.3 -6.54 6.94 Q -6.31 4.58 -8.62 4.06 Q -10.94 3.55 -9.37 1.78 Q -7.8 0 -9.37 -1.78 Q -10.94 -3.55 -8.62 -4.06 Q -6.31 -4.58 -6.54 -6.94 Q -6.76 -9.3 -4.58 -8.36 Q -2.41 -7.42 -1.2 -9.46 Z" fill="#533E87"/>
     </g></g>
     <g transform="translate(366, 172)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;4,-4;0,0" dur="4.2s" repeatCount="indefinite"/>
-      <rect x="-12" y="-5" width="24" height="10" rx="5" transform="rotate(-14)" fill="#362758"/>
+      <animateTransform attributeName="transform" type="translate" values="0,0;4,-4;0,0" dur="3.3s" repeatCount="indefinite"/>
+      <rect x="-12" y="-5" width="24" height="10" rx="5" transform="rotate(-14)" fill="#533E87"/>
     </g></g>
     <g transform="translate(304, 170)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
-      <path d="M -1.42 -8.67 Q 0 -10.5 1.42 -8.67 Q 2.83 -6.84 5.12 -7.13 Q 7.42 -7.42 7.13 -5.12 Q 6.84 -2.83 8.67 -1.42 Q 10.5 0 8.67 1.42 Q 6.84 2.83 7.13 5.12 Q 7.42 7.42 5.12 7.13 Q 2.83 6.84 1.42 8.67 Q 0 10.5 -1.42 8.67 Q -2.83 6.84 -5.12 7.13 Q -7.42 7.42 -7.13 5.12 Q -6.84 2.83 -8.67 1.42 Q -10.5 0 -8.67 -1.42 Q -6.84 -2.83 -7.13 -5.12 Q -7.42 -7.42 -5.12 -7.13 Q -2.83 -6.84 -1.42 -8.67 Z" fill="#282138"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+      <path d="M -1.42 -8.67 Q 0 -10.5 1.42 -8.67 Q 2.83 -6.84 5.12 -7.13 Q 7.42 -7.42 7.13 -5.12 Q 6.84 -2.83 8.67 -1.42 Q 10.5 0 8.67 1.42 Q 6.84 2.83 7.13 5.12 Q 7.42 7.42 5.12 7.13 Q 2.83 6.84 1.42 8.67 Q 0 10.5 -1.42 8.67 Q -2.83 6.84 -5.12 7.13 Q -7.42 7.42 -7.13 5.12 Q -6.84 2.83 -8.67 1.42 Q -10.5 0 -8.67 -1.42 Q -6.84 -2.83 -7.13 -5.12 Q -7.42 -7.42 -5.12 -7.13 Q -2.83 -6.84 -1.42 -8.67 Z" fill="#3D2E66"/>
     </g></g>
   </g>
 
@@ -55,18 +55,18 @@
   <!-- Right bento card: Projects -->
   <rect x="444.5" y="0.5" width="435" height="251" rx="28" fill="#131118" stroke="#322C42" stroke-width="1"/>
   <!-- Official M3E animated background shapes -->
-  <g opacity="0.62">
+  <g opacity="0.82">
     <g transform="translate(822, 42)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
-      <path d="M -2.38 -10.62 Q 0 -13 2.38 -10.62 Q 4.75 -8.23 8 -7.36 Q 11.26 -6.5 10.38 -3.25 Q 9.5 0 10.38 3.25 Q 11.26 6.5 8 7.36 Q 4.75 8.23 2.38 10.62 Q 0 13 -2.38 10.62 Q -4.75 8.23 -8 7.36 Q -11.26 6.5 -10.38 3.25 Q -9.5 0 -10.38 -3.25 Q -11.26 -6.5 -8 -7.36 Q -4.75 -8.23 -2.38 -10.62 Z" fill="#362758"/>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="10s" repeatCount="indefinite"/>
+      <path d="M -2.38 -10.62 Q 0 -13 2.38 -10.62 Q 4.75 -8.23 8 -7.36 Q 11.26 -6.5 10.38 -3.25 Q 9.5 0 10.38 3.25 Q 11.26 6.5 8 7.36 Q 4.75 8.23 2.38 10.62 Q 0 13 -2.38 10.62 Q -4.75 8.23 -8 7.36 Q -11.26 6.5 -10.38 3.25 Q -9.5 0 -10.38 -3.25 Q -11.26 -6.5 -8 -7.36 Q -4.75 -8.23 -2.38 -10.62 Z" fill="#533E87"/>
     </g></g>
     <g transform="translate(772, 46)"><g>
-      <animateTransform attributeName="transform" type="translate" values="0,0;0,5;0,0" dur="4.0s" repeatCount="indefinite"/>
-      <rect x="-8.5" y="-8.5" width="17" height="17" rx="5" transform="rotate(45)" fill="#282138"/>
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,5;0,0" dur="3.2s" repeatCount="indefinite"/>
+      <rect x="-8.5" y="-8.5" width="17" height="17" rx="5" transform="rotate(45)" fill="#3D2E66"/>
     </g></g>
     <g transform="translate(728, 38)"><g>
-      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
-      <path d="M -2.68 -8.68 Q 0 -12 2.68 -8.68 Q 5.37 -5.37 8.68 -2.68 Q 12 0 8.68 2.68 Q 5.37 5.37 2.68 8.68 Q 0 12 -2.68 8.68 Q -5.37 5.37 -8.68 2.68 Q -12 0 -8.68 -2.68 Q -5.37 -5.37 -2.68 -8.68 Z" fill="#362758"/>
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="8s" repeatCount="indefinite"/>
+      <path d="M -2.68 -8.68 Q 0 -12 2.68 -8.68 Q 5.37 -5.37 8.68 -2.68 Q 12 0 8.68 2.68 Q 5.37 5.37 2.68 8.68 Q 0 12 -2.68 8.68 Q -5.37 5.37 -8.68 2.68 Q -12 0 -8.68 -2.68 Q -5.37 -5.37 -2.68 -8.68 Z" fill="#533E87"/>
     </g></g>
   </g>
 
