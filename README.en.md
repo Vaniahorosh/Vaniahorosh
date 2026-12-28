@@ -16,12 +16,17 @@
 
 <br><br>
 
-<!-- Bento cards: stack + Prime messenger projects -->
+<!-- About & stack card -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-en-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/about-en-light.svg">
-  <img alt="Stack and projects" src="./assets/about-en-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-only-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-only-en-light.svg">
+  <img alt="About and stack" src="./assets/about-only-en-dark.svg" width="100%">
 </picture>
+
+<br><br>
+
+<!-- PROJECTS:START -->
+<!-- PROJECTS:END -->
 
 <br><br>
 

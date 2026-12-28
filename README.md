@@ -16,12 +16,17 @@
 
 <br><br>
 
-<!-- Bento-карточки: стек + проекты Prime messenger -->
+<!-- Карточка о себе и стеке -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-ru-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/about-ru-light.svg">
-  <img alt="Стек и проекты" src="./assets/about-ru-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/about-only-ru-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/about-only-ru-light.svg">
+  <img alt="О себе и стек" src="./assets/about-only-ru-dark.svg" width="100%">
 </picture>
+
+<br><br>
+
+<!-- PROJECTS:START -->
+<!-- PROJECTS:END -->
 
 <br><br>
 

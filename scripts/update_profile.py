@@ -204,6 +204,7 @@ def fetch_github_data() -> dict:
             {"name": "CSS", "pct": 18},
         ],
         "calendar": fallback_calendar,
+        "projects": [],
         "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime("%d.%m.%Y · %H:%M"),
         "live": False,
     }
@@ -217,7 +218,12 @@ def fetch_github_data() -> dict:
             repositories(first: 100, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
               totalCount
               nodes {
+                name
+                description
+                url
+                updatedAt
                 stargazerCount
+                primaryLanguage { name }
                 languages(first: 8, orderBy: {field: SIZE, direction: DESC}) {
                   edges {
                     size
@@ -256,11 +262,24 @@ def fetch_github_data() -> dict:
                 stats["public_repos"] = repos["totalCount"]
                 stars = 0
                 lang_bytes: dict[str, int] = {}
+                project_nodes: list[dict] = []
                 for node in repos.get("nodes") or []:
                     stars += int(node.get("stargazerCount") or 0)
                     for edge in (node.get("languages") or {}).get("edges") or []:
                         name = edge["node"]["name"]
                         lang_bytes[name] = lang_bytes.get(name, 0) + int(edge["size"] or 0)
+                    if node.get("name", "").lower() != USERNAME.lower():
+                        project_nodes.append({
+                            "name": node.get("name") or "",
+                            "description": (node.get("description") or "").strip(),
+                            "url": node.get("url") or f"https://github.com/{USERNAME}/{node.get('name', '')}",
+                            "stars": int(node.get("stargazerCount") or 0),
+                            "language": (node.get("primaryLanguage") or {}).get("name") or "",
+                            "updated_at": node.get("updatedAt") or "",
+                        })
+                # Sort projects: prefer most stars, then most recently updated
+                project_nodes.sort(key=lambda r: (r["stars"], r["updated_at"]), reverse=True)
+                stats["projects"] = project_nodes[:4]
                 stats["stars"] = stars
                 if lang_bytes:
                     stats["languages"] = normalize_languages(lang_bytes)
@@ -286,10 +305,24 @@ def fetch_github_data() -> dict:
         if isinstance(repos, list):
             stats["stars"] = sum(int(r.get("stargazers_count") or 0) for r in repos if not r.get("fork"))
             lang_counts: dict[str, int] = {}
+            project_nodes: list[dict] = []
             for r in repos:
-                if not r.get("fork") and r.get("language"):
+                if r.get("fork"):
+                    continue
+                if r.get("language"):
                     lang = r["language"]
                     lang_counts[lang] = lang_counts.get(lang, 0) + 1
+                if (r.get("name") or "").lower() != USERNAME.lower():
+                    project_nodes.append({
+                        "name": r.get("name") or "",
+                        "description": (r.get("description") or "").strip(),
+                        "url": r.get("html_url") or "",
+                        "stars": int(r.get("stargazers_count") or 0),
+                        "language": r.get("language") or "",
+                        "updated_at": r.get("pushed_at") or r.get("updated_at") or "",
+                    })
+            project_nodes.sort(key=lambda r: (r["stars"], r["updated_at"]), reverse=True)
+            stats["projects"] = project_nodes[:4]
             if lang_counts:
                 stats["languages"] = normalize_languages(lang_counts)
         stats["live"] = True
@@ -548,10 +581,102 @@ def render_tetris_svg(stats: dict, lang: str, theme_name: str) -> str:
 """
 
 
+def _truncate(text: str, limit: int = 48) -> str:
+    text = " ".join(text.split())
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
+
+
+def render_project_card_svg(project: dict, lang: str, theme_name: str, idx: int) -> str:
+    """Render an individual clickable M3E repository card SVG (432x122)."""
+    t = THEMES[theme_name]
+    name = _truncate(project.get("name") or "Project", 28)
+    default_desc = "Открыть репозиторий на GitHub" if lang == "ru" else "Open repository on GitHub"
+    desc = _truncate(project.get("description") or default_desc, 46)
+    prog_lang = project.get("language") or "Repo"
+    lang_color = LANG_COLORS.get(prog_lang, t["primary"])
+    stars = int(project.get("stars") or 0)
+    cookie_small = _scallop_path(13, 9, 6)
+    softburst = _scallop_path(11, 7.5, 10)
+    initial = (project.get("name") or "P")[:1].upper()
+    dur_rot = 9 + (idx % 3)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="432" height="122" viewBox="0 0 432 122" fill="none">
+  <title>{html.escape(name)}</title>
+  <rect x="0.5" y="0.5" width="431" height="121" rx="24" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+  <g opacity="0.72">
+    <g transform="translate(388, 36)"><g>
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{dur_rot}s" repeatCount="indefinite"/>
+      <path d="{cookie_small if idx % 2 == 0 else softburst}" fill="{t['deco_a']}"/>
+    </g></g>
+  </g>
+
+  <!-- Repo badge icon -->
+  <rect x="22" y="24" width="38" height="38" rx="13" fill="{t['primary_container']}"/>
+  <text x="41" y="49" text-anchor="middle" fill="{t['primary']}" font-family="{FONT_SANS}" font-size="16" font-weight="800">{html.escape(initial)}</text>
+
+  <!-- Repo title & description -->
+  <text x="74" y="40" fill="{t['text']}" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" letter-spacing="-0.01em">{html.escape(name)}</text>
+  <text x="74" y="59" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12">{html.escape(desc)}</text>
+
+  <!-- Bottom pills: language & stars -->
+  <rect x="22" y="80" width="96" height="24" rx="12" fill="{t['surface_high']}"/>
+  <circle cx="36" cy="92" r="4" fill="{lang_color}"/>
+  <text x="46" y="96" fill="{t['text']}" font-family="{FONT_SANS}" font-size="11.5" font-weight="600">{html.escape(_truncate(prog_lang, 10))}</text>
+
+  <rect x="126" y="80" width="58" height="24" rx="12" fill="{t['surface_high']}"/>
+  <text x="155" y="96" text-anchor="middle" fill="{t['secondary']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">★ {stars}</text>
+
+  <!-- Open arrow pill -->
+  <rect x="372" y="80" width="38" height="24" rx="12" fill="{t['primary_container']}"/>
+  <text x="391" y="96" text-anchor="middle" fill="{t['on_primary_container']}" font-family="{FONT_SANS}" font-size="13" font-weight="700">↗</text>
+</svg>
+"""
+
+
+def update_readme_projects(projects: list[dict]) -> None:
+    """Replace <!-- PROJECTS:START --> ... <!-- PROJECTS:END --> with live clickable cards."""
+    if not projects:
+        return
+    for filename, lang in (("README.md", "ru"), ("README.en.md", "en")):
+        readme_path = ROOT / filename
+        if not readme_path.exists():
+            continue
+        content = readme_path.read_text(encoding="utf-8")
+        start_tag = "<!-- PROJECTS:START -->"
+        end_tag = "<!-- PROJECTS:END -->"
+        if start_tag not in content or end_tag not in content:
+            continue
+
+        links = []
+        for idx, proj in enumerate(projects):
+            url = html.escape(proj["url"], quote=True)
+            alt = html.escape(proj["name"], quote=True)
+            dark_src = f"./assets/project-{idx}-{lang}-dark.svg"
+            light_src = f"./assets/project-{idx}-{lang}-light.svg"
+            links.append(
+                f'<a href="{url}"><picture>'
+                f'<source media="(prefers-color-scheme: dark)" srcset="{dark_src}">'
+                f'<source media="(prefers-color-scheme: light)" srcset="{light_src}">'
+                f'<img alt="{alt}" src="{dark_src}" width="49%">'
+                f'</picture></a>'
+            )
+        rows = []
+        for i in range(0, len(links), 2):
+            rows.append("&nbsp;\n".join(links[i : i + 2]))
+        block = start_tag + "\n" + "\n<br>\n".join(rows) + "\n" + end_tag
+
+        before = content.split(start_tag, 1)[0]
+        after = content.split(end_tag, 1)[1]
+        readme_path.write_text(before + block + after, encoding="utf-8")
+        print(f"Updated projects block in {filename}")
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     stats = fetch_github_data()
-    print(f"Fetched data for {USERNAME} (live={stats['live']}, repos={stats['public_repos']}, commits={stats['commits_year']})")
+    print(f"Fetched data for {USERNAME} (live={stats['live']}, repos={stats['public_repos']}, projects={len(stats['projects'])}, commits={stats['commits_year']})")
 
     for lang in ("ru", "en"):
         for theme in ("dark", "light"):
@@ -564,6 +689,17 @@ def main() -> None:
             path = ASSETS_DIR / f"tetris-{lang}-{theme}.svg"
             path.write_text(render_tetris_svg(stats, lang, theme), encoding="utf-8")
             print(f"Wrote {path.relative_to(ROOT)}")
+
+    # Auto-generate clickable project cards
+    for old in ASSETS_DIR.glob("project-*.svg"):
+        old.unlink()
+    for idx, proj in enumerate(stats["projects"]):
+        for lang in ("ru", "en"):
+            for theme in ("dark", "light"):
+                path = ASSETS_DIR / f"project-{idx}-{lang}-{theme}.svg"
+                path.write_text(render_project_card_svg(proj, lang, theme, idx), encoding="utf-8")
+                print(f"Wrote {path.relative_to(ROOT)}")
+    update_readme_projects(stats["projects"])
 
 
 if __name__ == "__main__":
