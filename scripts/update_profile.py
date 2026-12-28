@@ -12,6 +12,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import json
+import math
 import os
 import pathlib
 import urllib.error
@@ -78,6 +79,99 @@ LANG_COLORS = {
 
 FONT_SANS = "'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif"
 FONT_MONO = "'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace"
+
+
+def _scallop_path(outer: float, inner: float, lobes: int) -> str:
+    """Build smooth official M3E scalloped polygon (Cookie / SoftBurst / Sunny)."""
+    steps = lobes * 2
+    pts = []
+    for i in range(steps):
+        ang = (i * math.pi * 2) / steps - math.pi / 2
+        r = outer if i % 2 == 0 else inner
+        pts.append((round(math.cos(ang) * r, 2), round(math.sin(ang) * r, 2)))
+    mx = round((pts[-1][0] + pts[0][0]) / 2, 2)
+    my = round((pts[-1][1] + pts[0][1]) / 2, 2)
+    segs = [f"M {mx} {my}"]
+    for i in range(steps):
+        px, py = pts[i]
+        nx, ny = pts[(i + 1) % steps]
+        segs.append(f"Q {px} {py} {round((px + nx) / 2, 2)} {round((py + ny) / 2, 2)}")
+    segs.append("Z")
+    return " ".join(segs)
+
+
+def _m3e_bg_shapes_stats(t: dict) -> str:
+    """Strictly official Material 3 Expressive animated background shapes."""
+    cookie4 = _scallop_path(12, 7.6, 4)
+    cookie6 = _scallop_path(13, 9.5, 6)
+    softburst = _scallop_path(12, 8.2, 10)
+    sunny = _scallop_path(10, 7.2, 8)
+    return f"""  <!-- Official M3E animated background shapes -->
+  <g opacity="0.52">
+    <g transform="translate(506, 36)">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="34s" repeatCount="indefinite" additive="sum"/>
+      <path d="{cookie6}" fill="{t['deco_a']}"/>
+    </g>
+    <g transform="translate(588, 42)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-5;0,0" dur="6.4s" repeatCount="indefinite" additive="sum"/>
+      <path d="{cookie4}" fill="{t['deco_b']}"/>
+    </g>
+    <g transform="translate(658, 32)">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="28s" repeatCount="indefinite" additive="sum"/>
+      <path d="{softburst}" fill="{t['deco_a']}"/>
+    </g>
+    <g transform="translate(454, 198)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;4,-4;0,0" dur="7.2s" repeatCount="indefinite" additive="sum"/>
+      <rect x="-13" y="-6" width="26" height="12" rx="6" transform="rotate(-14)" fill="{t['deco_b']}"/>
+    </g>
+    <g transform="translate(546, 204)">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite" additive="sum"/>
+      <path d="{sunny}" fill="{t['deco_a']}"/>
+    </g>
+    <g transform="translate(824, 192)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;-3,4;0,0" dur="6.8s" repeatCount="indefinite" additive="sum"/>
+      <rect x="-9" y="-9" width="18" height="18" rx="5" transform="rotate(45)" fill="{t['deco_a']}"/>
+    </g>
+    <g transform="translate(766, 266)">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="38s" repeatCount="indefinite" additive="sum"/>
+      <path d="{cookie4}" fill="{t['deco_b']}"/>
+    </g>
+    <g transform="translate(612, 268)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,-3;0,0" dur="5.8s" repeatCount="indefinite" additive="sum"/>
+      <path d="M-9 8 V-1 A9 9 0 0 1 9 -1 V8 Z" fill="{t['deco_a']}"/>
+    </g>
+  </g>"""
+
+
+def _m3e_bg_shapes_tetris(t: dict) -> str:
+    """Strictly official Material 3 Expressive animated background shapes."""
+    cookie6 = _scallop_path(11, 8, 6)
+    cookie4 = _scallop_path(10, 6.2, 4)
+    softburst = _scallop_path(10, 6.8, 10)
+    sunny = _scallop_path(9.5, 6.8, 8)
+    return f"""  <!-- Official M3E animated background shapes -->
+  <g opacity="0.52">
+    <g transform="translate(418, 36)">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="32s" repeatCount="indefinite" additive="sum"/>
+      <path d="{cookie6}" fill="{t['deco_a']}"/>
+    </g>
+    <g transform="translate(476, 32)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;0,4;0,0" dur="6.2s" repeatCount="indefinite" additive="sum"/>
+      <path d="{cookie4}" fill="{t['deco_b']}"/>
+    </g>
+    <g transform="translate(534, 40)">
+      <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="26s" repeatCount="indefinite" additive="sum"/>
+      <path d="{softburst}" fill="{t['deco_a']}"/>
+    </g>
+    <g transform="translate(592, 30)">
+      <animateTransform attributeName="transform" type="translate" values="0,0;3,-3;0,0" dur="7.0s" repeatCount="indefinite" additive="sum"/>
+      <rect x="-12" y="-5" width="24" height="10" rx="5" transform="rotate(-12)" fill="{t['deco_a']}"/>
+    </g>
+    <g transform="translate(646, 40)">
+      <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="36s" repeatCount="indefinite" additive="sum"/>
+      <path d="{sunny}" fill="{t['deco_b']}"/>
+    </g>
+  </g>"""
 
 
 def _request_json(url: str, method: str = "GET", payload: dict | None = None) -> dict | list:
@@ -335,15 +429,7 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="304" viewBox="0 0 880 304" fill="none">
   <title>{html.escape(title)} — {html.escape(USERNAME)}</title>
   <rect x="0.5" y="0.5" width="879" height="303" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
-  <!-- Subtle M3E background confetti shapes -->
-  <g opacity="0.45">
-    <circle cx="826" cy="186" r="10" fill="{t['deco_a']}"/>
-    <rect x="598" y="24" width="18" height="18" rx="6" transform="rotate(18 607 33)" fill="{t['deco_a']}"/>
-    <rect x="646" y="42" width="22" height="10" rx="5" transform="rotate(-14 657 47)" fill="{t['deco_b']}"/>
-    <circle cx="496" cy="34" r="6" fill="{t['deco_a']}"/>
-    <rect x="780" y="256" width="14" height="14" rx="4" transform="rotate(28 787 263)" fill="{t['deco_a']}"/>
-    <path d="M558 192 L562 200 L570 204 L562 208 L558 216 L554 208 L546 204 L554 200 Z" fill="{t['deco_a']}"/>
-  </g>
+{_m3e_bg_shapes_stats(t)}
 
   <!-- Header -->
   <circle cx="44" cy="44" r="14" fill="{t['primary_container']}"/>
@@ -420,6 +506,9 @@ def render_tetris_svg(stats: dict, theme_name: str) -> str:
       keyTimes="0;0.1;0.78;0.92;1" dur="{dur}" begin="{begin}" repeatCount="indefinite"/>
     {rects}
   </g>"""
+
+
+def _request_json(url: str, method: str = "GET", payload: dict | None = None) -> dict | list:
         )
 
     # Bottom subtle Tetris row-clear pulse line
@@ -432,14 +521,7 @@ def render_tetris_svg(stats: dict, theme_name: str) -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" fill="none">
   <title>GitHub Activity — Tetris</title>
   <rect x="0.5" y="0.5" width="879" height="217" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
-  <!-- Subtle M3E background confetti shapes -->
-  <g opacity="0.45">
-    <rect x="556" y="26" width="14" height="14" rx="5" transform="rotate(20 563 33)" fill="{t['deco_a']}"/>
-    <circle cx="604" cy="40" r="6" fill="{t['deco_b']}"/>
-    <rect x="628" y="28" width="20" height="9" rx="4.5" transform="rotate(-16 638 32.5)" fill="{t['deco_a']}"/>
-    <circle cx="410" cy="34" r="5" fill="{t['deco_a']}"/>
-    <path d="M466 26 L469 32 L475 35 L469 38 L466 44 L463 38 L457 35 L463 32 Z" fill="{t['deco_a']}"/>
-  </g>
+{_m3e_bg_shapes_tetris(t)}
 
   <!-- Header -->
   <g transform="translate(32, 26)">
