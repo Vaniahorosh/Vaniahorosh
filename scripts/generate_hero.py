@@ -20,8 +20,8 @@ AVATAR_PATH = ASSETS / "avatar.jpg"
 
 W, H = 880, 248
 SCALE = 2
-FRAMES = 24
-FRAME_MS = 110  # ~2.64s seamless loop
+FRAMES = 48
+FRAME_MS = 40  # 25 FPS, ~1.92s seamless loop
 
 THEMES = {
     "dark": {
@@ -231,8 +231,8 @@ def render_hero_gif(lang: str, theme_name: str, avatar_img: Image.Image, card_ma
                 fill=clr,
             )
 
-        # Rotating Cookie9Sided halo frame behind photo (40 deg = 1/9 full turn = seamless loop!)
-        halo_pts = smooth_closed_polygon(cookie_cx, cookie_cy, 100 * SCALE, 85 * SCALE, 9, rot_deg=14 + phase * 40.0)
+        # Static Cookie9Sided halo frame behind photo (no rotation)
+        halo_pts = smooth_closed_polygon(cookie_cx, cookie_cy, 100 * SCALE, 85 * SCALE, 9, rot_deg=14.0)
         draw.polygon(halo_pts, fill=t["primary_container"])
 
         # Upright photo inside Cookie9Sided + purple outline
