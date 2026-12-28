@@ -178,9 +178,9 @@ def _m3e_bg_shapes_tetris(t: dict) -> str:
 def _snow_layer_svg(w: int, h: int, theme_name: str, count: int = 12, drift_h: int = 10, seed: int = 1) -> str:
     """Lightweight slow falling snow + subtle snowdrifts along the top edge of a card."""
     is_dark = theme_name == "dark"
-    drift_fill = "#EFEAF7" if is_dark else "#F4F0FC"
-    drift_op = "0.78" if is_dark else "0.95"
-    flake_fill = "#FFFFFF" if is_dark else "#CBB5FF"
+    drift_fill = "#F5F2FC" if is_dark else "#F4F0FC"
+    drift_op = "0.92" if is_dark else "0.98"
+    flake_fill = "#FFFFFF" if is_dark else "#B59BF2"
 
     # Soft wavy snowdrift cap tucked along the top rounded border
     cap_paths = [
@@ -197,11 +197,11 @@ def _snow_layer_svg(w: int, h: int, theme_name: str, count: int = 12, drift_h: i
     flakes = []
     for _ in range(count):
         fx = round(rng.uniform(22, w - 22), 1)
-        r = round(rng.uniform(1.4, 2.8), 1)
-        dur = round(rng.uniform(9.5, 16.5), 1)
+        r = round(rng.uniform(1.8, 3.3), 1)
+        dur = round(rng.uniform(8.5, 14.5), 1)
         begin = round(-rng.uniform(0.0, dur), 1)
-        dx = round(rng.uniform(-16, 16), 1)
-        op = round(rng.uniform(0.32, 0.72), 2)
+        dx = round(rng.uniform(-18, 18), 1)
+        op = round(rng.uniform(0.58, 0.92), 2)
         flakes.append(
             f'    <circle cx="{fx}" cy="-6" r="{r}" fill="{flake_fill}" opacity="{op}">'
             f'<animateTransform attributeName="transform" type="translate" '
@@ -531,7 +531,6 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
   <title>{html.escape(title)} — {html.escape(USERNAME)}</title>
   <rect x="0.5" y="0.5" width="879" height="303" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
 {_m3e_bg_shapes_stats(t)}
-{_snow_layer_svg(880, 304, theme_name, count=14, drift_h=9, seed=11)}
 
   <!-- Header -->
   <circle cx="44" cy="44" r="14" fill="{t['primary_container']}"/>
@@ -549,6 +548,7 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
   <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="8" fill="{t['dot_track']}"/>
 {chr(10).join(bar_segments)}
 {"".join(legend_items)}
+{_snow_layer_svg(880, 304, theme_name, count=18, drift_h=12, seed=11)}
 </svg>
 """
 
@@ -633,7 +633,6 @@ def render_tetris_svg(stats: dict, lang: str, theme_name: str) -> str:
   <title>{html.escape(title)}</title>
   <rect x="0.5" y="0.5" width="879" height="205" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
 {_m3e_bg_shapes_tetris(t)}
-{_snow_layer_svg(880, 206, theme_name, count=12, drift_h=8, seed=23)}
 
   <!-- Header -->
   <g transform="translate(32, 27)">
@@ -663,6 +662,7 @@ def render_tetris_svg(stats: dict, lang: str, theme_name: str) -> str:
       <animate attributeName="opacity" values="0;0;0.38;0;0" keyTimes="0;0.68;0.76;0.86;1" dur="5.8s" repeatCount="indefinite"/>
     </rect>
   </g>
+{_snow_layer_svg(880, 206, theme_name, count=16, drift_h=11, seed=23)}
 </svg>
 """
 
