@@ -5,7 +5,7 @@
 &nbsp;
 <a href="https://github.com/Vaniahorosh/Vaniahorosh/blob/main/README.en.md"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/lang-en-active-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/lang-en-active-light.svg"><img alt="English" src="./assets/lang-en-active-dark.svg" height="36"></picture></a>
 
-<br><br>
+<br>
 
 <!-- Hero card M3E (animated GIF with living M3E shapes) -->
 <picture>
@@ -14,7 +14,7 @@
   <img alt="Hi, I'm Ivan (Vaniahorosh)" src="./assets/hero-en-dark.gif" width="100%">
 </picture>
 
-<br><br>
+<br>
 
 <!-- About & stack card -->
 <picture>
@@ -23,13 +23,13 @@
   <img alt="About and stack" src="./assets/about-only-en-dark.svg" width="100%">
 </picture>
 
-<br><br>
+<br>
 
 <!-- PROJECTS:START -->
 <table width="100%"><tr><td align="center" width="50%" valign="top"><a href="https://github.com/Vaniahorosh/Prime_messenger"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-0-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-0-en-light.svg"><img alt="Prime_messenger" src="./assets/project-0-en-dark.svg" width="100%"></picture></a></td><td align="center" width="50%" valign="top"><a href="https://github.com/Vaniahorosh/Prime_messenger_Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-en-light.svg"><img alt="Prime_messenger_Desktop" src="./assets/project-1-en-dark.svg" width="100%"></picture></a></td></tr></table>
 <!-- PROJECTS:END -->
 
-<br><br>
+<br>
 
 <!-- Auto-updating stats card -->
 <picture>
@@ -38,7 +38,7 @@
   <img alt="Live GitHub stats" src="./assets/stats-en-dark.svg" width="100%">
 </picture>
 
-<br><br>
+<br>
 
 <!-- Animated Tetris contribution activity -->
 <picture>
