@@ -223,6 +223,7 @@ def fetch_github_data() -> dict:
                 description
                 url
                 homepageUrl
+                hasPages
                 updatedAt
                 stargazerCount
                 primaryLanguage { name }
@@ -290,11 +291,14 @@ def fetch_github_data() -> dict:
                                 assets[0].get("downloadUrl") or dl_url,
                             )
                             dl_url = preferred
+                        homepage = (node.get("homepageUrl") or "").strip()
+                        if not homepage and node.get("hasPages"):
+                            homepage = f"https://{USERNAME.lower()}.github.io/{node.get('name', '')}/"
                         project_nodes.append({
                             "name": node.get("name") or "",
                             "description": (node.get("description") or "").strip(),
                             "url": node.get("url") or f"https://github.com/{USERNAME}/{node.get('name', '')}",
-                            "homepage": (node.get("homepageUrl") or "").strip(),
+                            "homepage": homepage,
                             "release_tag": (rel.get("tagName") or "").strip(),
                             "release_dl": dl_url.strip(),
                             "stars": int(node.get("stargazerCount") or 0),
@@ -627,63 +631,57 @@ def _truncate(text: str, limit: int = 48) -> str:
 
 
 def render_project_card_svg(project: dict, lang: str, theme_name: str, idx: int) -> str:
-    """Render an individual clickable M3E repository card SVG (432x122)."""
+    """Render compact clickable M3E repository card SVG (432x96) paired with flush buttons below."""
     t = THEMES[theme_name]
     name = _truncate(project.get("name") or "Project", 28)
     default_desc = "Открыть репозиторий на GitHub" if lang == "ru" else "Open repository on GitHub"
-    desc = _truncate(project.get("description") or default_desc, 46)
+    desc = _truncate(project.get("description") or default_desc, 44)
     prog_lang = project.get("language") or "Repo"
     lang_color = LANG_COLORS.get(prog_lang, t["primary"])
     stars = int(project.get("stars") or 0)
-    cookie_small = _scallop_path(13, 9, 6)
-    softburst = _scallop_path(11, 7.5, 10)
+    cookie_small = _scallop_path(12, 8.4, 6)
+    softburst = _scallop_path(10.5, 7.2, 10)
     initial = (project.get("name") or "P")[:1].upper()
     dur_rot = 9 + (idx % 3)
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="432" height="122" viewBox="0 0 432 122" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="432" height="96" viewBox="0 0 432 96" fill="none">
   <title>{html.escape(name)}</title>
-  <rect x="0.5" y="0.5" width="431" height="121" rx="24" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="431" height="95" rx="22" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
   <g opacity="0.72">
-    <g transform="translate(388, 36)"><g>
+    <g transform="translate(392, 32)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{dur_rot}s" repeatCount="indefinite"/>
       <path d="{cookie_small if idx % 2 == 0 else softburst}" fill="{t['deco_a']}"/>
     </g></g>
   </g>
 
   <!-- Repo badge icon -->
-  <rect x="22" y="24" width="38" height="38" rx="13" fill="{t['primary_container']}"/>
-  <text x="41" y="49" text-anchor="middle" fill="{t['primary']}" font-family="{FONT_SANS}" font-size="16" font-weight="800">{html.escape(initial)}</text>
+  <rect x="20" y="20" width="38" height="38" rx="13" fill="{t['primary_container']}"/>
+  <text x="39" y="45" text-anchor="middle" fill="{t['primary']}" font-family="{FONT_SANS}" font-size="16" font-weight="800">{html.escape(initial)}</text>
 
   <!-- Repo title & description -->
-  <text x="74" y="40" fill="{t['text']}" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" letter-spacing="-0.01em">{html.escape(name)}</text>
-  <text x="74" y="59" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12">{html.escape(desc)}</text>
+  <text x="72" y="36" fill="{t['text']}" font-family="{FONT_SANS}" font-size="15.5" font-weight="700" letter-spacing="-0.01em">{html.escape(name)}</text>
+  <text x="72" y="55" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12">{html.escape(desc)}</text>
 
-  <!-- Bottom pills: language & stars -->
-  <rect x="22" y="80" width="96" height="24" rx="12" fill="{t['surface_high']}"/>
-  <circle cx="36" cy="92" r="4" fill="{lang_color}"/>
-  <text x="46" y="96" fill="{t['text']}" font-family="{FONT_SANS}" font-size="11.5" font-weight="600">{html.escape(_truncate(prog_lang, 10))}</text>
-
-  <rect x="126" y="80" width="58" height="24" rx="12" fill="{t['surface_high']}"/>
-  <text x="155" y="96" text-anchor="middle" fill="{t['secondary']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">★ {stars}</text>
-
-  <!-- Open arrow pill -->
-  <rect x="372" y="80" width="38" height="24" rx="12" fill="{t['primary_container']}"/>
-  <text x="391" y="96" text-anchor="middle" fill="{t['on_primary_container']}" font-family="{FONT_SANS}" font-size="13" font-weight="700">↗</text>
+  <!-- Compact bottom meta -->
+  <circle cx="78" cy="76" r="4" fill="{lang_color}"/>
+  <text x="88" y="80" fill="{t['secondary']}" font-family="{FONT_SANS}" font-size="11.5" font-weight="600">{html.escape(_truncate(prog_lang, 10))}</text>
+  <text x="158" y="80" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="11.5" font-weight="600">★ {stars}</text>
+  <text x="408" y="80" text-anchor="end" fill="{t['primary']}" font-family="{FONT_SANS}" font-size="13" font-weight="700">↗</text>
 </svg>
 """
 
 
 def render_pill_button_svg(label: str, theme_name: str, accent: bool = False) -> str:
-    """Render a minimal M3E pill button SVG (height 28) for Website / Release version."""
+    """Render a minimal M3E pill button SVG (height 26) for Website / Release version."""
     t = THEMES[theme_name]
-    w = max(68, int(len(label) * 7.8 + 30))
+    w = max(72, int(len(label) * 7.6 + 28))
     fill = t["primary_container"] if accent else t["surface_high"]
     stroke = t["primary"] if accent else t["outline"]
     text_c = t["on_primary_container"] if accent else t["text"]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="28" viewBox="0 0 {w} 28" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="26" viewBox="0 0 {w} 26" fill="none">
   <title>{html.escape(label)}</title>
-  <rect x="0.5" y="0.5" width="{w - 1}" height="27" rx="13.5" fill="{fill}" stroke="{stroke}" stroke-width="1"/>
-  <text x="{w / 2:.1f}" y="18" text-anchor="middle" fill="{text_c}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{html.escape(label)}</text>
+  <rect x="0.5" y="0.5" width="{w - 1}" height="25" rx="12.5" fill="{fill}" stroke="{stroke}" stroke-width="1"/>
+  <text x="{w / 2:.1f}" y="17" text-anchor="middle" fill="{text_c}" font-family="{FONT_MONO}" font-size="11.5" font-weight="700">{html.escape(label)}</text>
 </svg>
 """
 
@@ -694,7 +692,7 @@ def update_readme_projects(projects: list[dict]) -> None:
         return
 
     def _build_cards_html(lang: str) -> str:
-        # Build clean aligned table so each project card can have its own Website + version buttons underneath
+        # Pair cards side-by-side; Website pill on the LEFT, version pill on the RIGHT right under each card
         rows = []
         for i in range(0, len(projects), 2):
             chunk = projects[i : i + 2]
@@ -712,17 +710,18 @@ def update_readme_projects(projects: list[dict]) -> None:
                     f'<img alt="{alt}" src="{dark_src}" width="100%">'
                     f'</picture></a>'
                 )
-                btns = []
+                left_btn = ""
+                right_btn = ""
                 if proj.get("homepage"):
                     hp = html.escape(proj["homepage"], quote=True)
                     site_dark = f"./assets/project-{idx}-site-{lang}-dark.svg"
                     site_light = f"./assets/project-{idx}-site-{lang}-light.svg"
                     site_alt = "Сайт" if lang == "ru" else "Website"
-                    btns.append(
+                    left_btn = (
                         f'<a href="{hp}"><picture>'
                         f'<source media="(prefers-color-scheme: dark)" srcset="{site_dark}">'
                         f'<source media="(prefers-color-scheme: light)" srcset="{site_light}">'
-                        f'<img alt="{site_alt}" src="{site_dark}" height="28">'
+                        f'<img alt="{site_alt}" src="{site_dark}" height="26">'
                         f'</picture></a>'
                     )
                 if proj.get("release_tag") and proj.get("release_dl"):
@@ -730,16 +729,17 @@ def update_readme_projects(projects: list[dict]) -> None:
                     tag = html.escape(proj["release_tag"], quote=True)
                     dl_dark = f"./assets/project-{idx}-dl-{lang}-dark.svg"
                     dl_light = f"./assets/project-{idx}-dl-{lang}-light.svg"
-                    btns.append(
+                    right_btn = (
                         f'<a href="{dl}"><picture>'
                         f'<source media="(prefers-color-scheme: dark)" srcset="{dl_dark}">'
                         f'<source media="(prefers-color-scheme: light)" srcset="{dl_light}">'
-                        f'<img alt="{tag}" src="{dl_dark}" height="28">'
+                        f'<img alt="{tag}" src="{dl_dark}" height="26">'
                         f'</picture></a>'
                     )
                 inner = card
-                if btns:
-                    inner += "<br>" + "&nbsp;".join(btns)
+                if left_btn or right_btn:
+                    spacer = "&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" if (left_btn and right_btn) else ""
+                    inner += f'<br>{left_btn}{spacer}{right_btn}'
                 cells.append(f'<td align="center" width="50%" valign="top">{inner}</td>')
             rows.append("<tr>" + "".join(cells) + "</tr>")
         return '<table width="100%">' + "".join(rows) + "</table>"
