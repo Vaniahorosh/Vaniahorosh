@@ -21,7 +21,7 @@ AVATAR_PATH = ASSETS / "avatar.jpg"
 W, H = 880, 248
 SCALE = 2
 FRAMES = 48
-FRAME_MS = 40  # 25 FPS, ~1.92s seamless loop
+FRAME_MS = 120  # calm ~5.76s seamless loop (slow, cozy drift)
 
 THEMES = {
     "dark": {
