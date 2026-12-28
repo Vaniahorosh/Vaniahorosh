@@ -17,15 +17,10 @@
 
 <br><br>
 
-<<<<<<< Updated upstream
-<!-- PROJECTS:START -->
+<!-- PROJECTS_RU:START -->
 <a href="https://github.com/Vaniahorosh/Prime_messenger"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-0-ru-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-0-ru-light.svg"><img alt="Prime_messenger" src="./assets/project-0-ru-dark.svg" width="49%"></picture></a>&nbsp;
 <a href="https://github.com/Vaniahorosh/Prime_messenger_Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-ru-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-ru-light.svg"><img alt="Prime_messenger_Desktop" src="./assets/project-1-ru-dark.svg" width="49%"></picture></a>
-<!-- PROJECTS:END -->
-=======
-<!-- PROJECTS_RU:START -->
 <!-- PROJECTS_RU:END -->
->>>>>>> Stashed changes
 
 <br><br>
 
@@ -68,6 +63,8 @@
 <br><br>
 
 <!-- PROJECTS_EN:START -->
+<a href="https://github.com/Vaniahorosh/Prime_messenger"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-0-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-0-en-light.svg"><img alt="Prime_messenger" src="./assets/project-0-en-dark.svg" width="49%"></picture></a>&nbsp;
+<a href="https://github.com/Vaniahorosh/Prime_messenger_Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/project-1-en-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/project-1-en-light.svg"><img alt="Prime_messenger_Desktop" src="./assets/project-1-en-dark.svg" width="49%"></picture></a>
 <!-- PROJECTS_EN:END -->
 
 <br><br>
