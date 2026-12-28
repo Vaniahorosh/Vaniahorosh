@@ -21,9 +21,9 @@
 
 <!-- Hero card M3E -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-en-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-en-light.svg">
-  <img alt="Hi, I'm Ivan (Vaniahorosh)" src="./assets/hero-en-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-en-light.png">
+  <img alt="Hi, I'm Ivan (Vaniahorosh)" src="./assets/hero-en-dark.png" width="100%">
 </picture>
 
 <br><br>
