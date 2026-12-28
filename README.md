@@ -36,9 +36,9 @@
 
 <!-- Анимированная активность в стиле тетриса -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tetris-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/tetris-light.svg">
-  <img alt="Активность на GitHub в стиле тетриса" src="./assets/tetris-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tetris-ru-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tetris-ru-light.svg">
+  <img alt="Активность на GitHub" src="./assets/tetris-ru-dark.svg" width="100%">
 </picture>
 
 </div>

@@ -449,9 +449,12 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
 """
 
 
-def render_tetris_svg(stats: dict, theme_name: str) -> str:
+def render_tetris_svg(stats: dict, lang: str, theme_name: str) -> str:
     """Render an M3E-styled animated Tetris contribution graph SVG."""
     t = THEMES[theme_name]
+    title = "Активность" if lang == "ru" else "Activity"
+    lbl_less = "Меньше" if lang == "ru" else "Less"
+    lbl_more = "Больше" if lang == "ru" else "More"
     grid = stats["calendar"]
     cols = len(grid)
     rows = 7
@@ -508,30 +511,29 @@ def render_tetris_svg(stats: dict, theme_name: str) -> str:
         legend_cells.append(f'  <rect x="{lx}" y="35" width="11" height="11" rx="3" fill="{fill}"/>')
 
     # Decorative M3E mini-piece icon on the left
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="218" viewBox="0 0 880 218" fill="none">
-  <title>GitHub Activity — Tetris</title>
-  <rect x="0.5" y="0.5" width="879" height="217" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="880" height="206" viewBox="0 0 880 206" fill="none">
+  <title>{html.escape(title)}</title>
+  <rect x="0.5" y="0.5" width="879" height="205" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
 {_m3e_bg_shapes_tetris(t)}
 
   <!-- Header -->
-  <g transform="translate(32, 26)">
+  <g transform="translate(32, 27)">
     <rect x="0" y="10" width="10" height="10" rx="3" fill="{t['primary']}"/>
     <rect x="12" y="10" width="10" height="10" rx="3" fill="{t['tertiary']}"/>
     <rect x="24" y="10" width="10" height="10" rx="3" fill="{t['primary']}"/>
     <rect x="12" y="-2" width="10" height="10" rx="3" fill="{t['primary_container']}" stroke="{t['primary']}" stroke-width="1.2"/>
   </g>
-  <text x="80" y="42" fill="{t['text']}" font-family="{FONT_SANS}" font-size="18" font-weight="700" letter-spacing="-0.02em">Activity Tetris</text>
-  <text x="80" y="59" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="12">@{html.escape(USERNAME)} · {stats['commits_year']} contributions</text>
+  <text x="80" y="45" fill="{t['text']}" font-family="{FONT_SANS}" font-size="19" font-weight="700" letter-spacing="-0.02em">{html.escape(title)}</text>
 
   <!-- Legend -->
-  <text x="708" y="44.5" text-anchor="end" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="11.5">Less</text>
+  <text x="708" y="44.5" text-anchor="end" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="11.5">{html.escape(lbl_less)}</text>
 {chr(10).join(legend_cells)}
-  <text x="808" y="44.5" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="11.5">More</text>
+  <text x="808" y="44.5" fill="{t['muted']}" font-family="{FONT_SANS}" font-size="11.5">{html.escape(lbl_more)}</text>
 
   <!-- Playfield container -->
-  <rect x="28" y="68" width="824" height="122" rx="18" fill="{t['surface_high']}" opacity="0.55"/>
+  <rect x="28" y="66" width="824" height="122" rx="18" fill="{t['surface_high']}" opacity="0.55"/>
   <clipPath id="tetris-clip">
-    <rect x="30" y="70" width="820" height="118" rx="16"/>
+    <rect x="30" y="68" width="820" height="118" rx="16"/>
   </clipPath>
 
   <g clip-path="url(#tetris-clip)">
@@ -542,8 +544,6 @@ def render_tetris_svg(stats: dict, theme_name: str) -> str:
       <animate attributeName="opacity" values="0;0;0.38;0;0" keyTimes="0;0.68;0.76;0.86;1" dur="5.8s" repeatCount="indefinite"/>
     </rect>
   </g>
-
-  <text x="440" y="204" text-anchor="middle" fill="{t['muted']}" font-family="{FONT_MONO}" font-size="10.5">● auto-synced contribution grid · tetromino mode</text>
 </svg>
 """
 
@@ -559,10 +559,11 @@ def main() -> None:
             path.write_text(render_stats_svg(stats, lang, theme), encoding="utf-8")
             print(f"Wrote {path.relative_to(ROOT)}")
 
-    for theme in ("dark", "light"):
-        path = ASSETS_DIR / f"tetris-{theme}.svg"
-        path.write_text(render_tetris_svg(stats, theme), encoding="utf-8")
-        print(f"Wrote {path.relative_to(ROOT)}")
+    for lang in ("ru", "en"):
+        for theme in ("dark", "light"):
+            path = ASSETS_DIR / f"tetris-{lang}-{theme}.svg"
+            path.write_text(render_tetris_svg(stats, lang, theme), encoding="utf-8")
+            print(f"Wrote {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

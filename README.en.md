@@ -36,9 +36,9 @@
 
 <!-- Animated Tetris contribution activity -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/tetris-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/tetris-light.svg">
-  <img alt="Tetris GitHub contribution activity" src="./assets/tetris-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/tetris-en-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/tetris-en-light.svg">
+  <img alt="GitHub Activity" src="./assets/tetris-en-dark.svg" width="100%">
 </picture>
 
 </div>
