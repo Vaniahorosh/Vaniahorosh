@@ -5,15 +5,15 @@
   <g opacity="0.62">
     <g transform="translate(506, 36)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="14s" repeatCount="indefinite"/>
-      <path d="M -2.38 -10.62 Q 0 -13 2.38 -10.62 Q 4.75 -8.23 8 -7.36 Q 11.26 -6.5 10.38 -3.25 Q 9.5 0 10.38 3.25 Q 11.26 6.5 8 7.36 Q 4.75 8.23 2.38 10.62 Q 0 13 -2.38 10.62 Q -4.75 8.23 -8 7.36 Q -11.26 6.5 -10.38 3.25 Q -9.5 0 -10.38 -3.25 Q -11.26 -6.5 -8 -7.36 Q -4.75 -8.23 -2.38 -10.62 Z" fill="#362758"/>
+      <path d="M -2.38 -10.62 Q 0.0 -13.0 2.38 -10.62 Q 4.75 -8.23 8.0 -7.37 Q 11.26 -6.5 10.38 -3.25 Q 9.5 0.0 10.38 3.25 Q 11.26 6.5 8.0 7.37 Q 4.75 8.23 2.38 10.62 Q 0.0 13.0 -2.38 10.62 Q -4.75 8.23 -8.0 7.37 Q -11.26 6.5 -10.38 3.25 Q -9.5 0.0 -10.38 -3.25 Q -11.26 -6.5 -8.0 -7.37 Q -4.75 -8.23 -2.38 -10.62 Z" fill="#362758"/>
     </g></g>
     <g transform="translate(588, 42)"><g>
       <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="3.8s" repeatCount="indefinite"/>
-      <path d="M -2.68 -8.68 Q 0 -12 2.68 -8.68 Q 5.37 -5.37 8.68 -2.68 Q 12 0 8.68 2.68 Q 5.37 5.37 2.68 8.68 Q 0 12 -2.68 8.68 Q -5.37 5.37 -8.68 2.68 Q -12 0 -8.68 -2.68 Q -5.37 -5.37 -2.68 -8.68 Z" fill="#282138"/>
+      <path d="M -2.69 -8.69 Q 0.0 -12.0 2.69 -8.69 Q 5.37 -5.37 8.69 -2.69 Q 12.0 0.0 8.69 2.69 Q 5.37 5.37 2.69 8.69 Q 0.0 12.0 -2.69 8.69 Q -5.37 5.37 -8.69 2.69 Q -12.0 0.0 -8.69 -2.69 Q -5.37 -5.37 -2.69 -8.69 Z" fill="#282138"/>
     </g></g>
     <g transform="translate(658, 32)"><g>
       <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="12s" repeatCount="indefinite"/>
-      <path d="M -1.26 -9.9 Q 0 -12 1.26 -9.9 Q 2.53 -7.8 4.79 -8.76 Q 7.05 -9.71 6.84 -7.26 Q 6.63 -4.82 9.02 -4.27 Q 11.41 -3.71 9.8 -1.86 Q 8.2 0 9.8 1.86 Q 11.41 3.71 9.02 4.27 Q 6.63 4.82 6.84 7.26 Q 7.05 9.71 4.79 8.76 Q 2.53 7.8 1.26 9.9 Q 0 12 -1.26 9.9 Q -2.53 7.8 -4.79 8.76 Q -7.05 9.71 -6.84 7.26 Q -6.63 4.82 -9.02 4.27 Q -11.41 3.71 -9.8 1.86 Q -8.2 0 -9.8 -1.86 Q -11.41 -3.71 -9.02 -4.27 Q -6.63 -4.82 -6.84 -7.26 Q -7.05 -9.71 -4.79 -8.76 Q -2.53 -7.8 -1.26 -9.9 Z" fill="#362758"/>
+      <path d="M -1.26 -9.9 Q 0.0 -12.0 1.26 -9.9 Q 2.53 -7.8 4.79 -8.76 Q 7.05 -9.71 6.84 -7.27 Q 6.63 -4.82 9.02 -4.27 Q 11.41 -3.71 9.8 -1.85 Q 8.2 0.0 9.8 1.85 Q 11.41 3.71 9.02 4.27 Q 6.63 4.82 6.84 7.27 Q 7.05 9.71 4.79 8.76 Q 2.53 7.8 1.26 9.9 Q 0.0 12.0 -1.26 9.9 Q -2.53 7.8 -4.79 8.76 Q -7.05 9.71 -6.84 7.27 Q -6.63 4.82 -9.02 4.27 Q -11.41 3.71 -9.8 1.85 Q -8.2 0.0 -9.8 -1.85 Q -11.41 -3.71 -9.02 -4.27 Q -6.63 -4.82 -6.84 -7.27 Q -7.05 -9.71 -4.79 -8.76 Q -2.53 -7.8 -1.26 -9.9 Z" fill="#362758"/>
     </g></g>
     <g transform="translate(454, 198)"><g>
       <animateTransform attributeName="transform" type="translate" values="0,0;5,-5;0,0" dur="4.4s" repeatCount="indefinite"/>
@@ -21,7 +21,7 @@
     </g></g>
     <g transform="translate(546, 204)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="15s" repeatCount="indefinite"/>
-      <path d="M -1.38 -8.32 Q 0 -10 1.38 -8.32 Q 2.76 -6.65 4.92 -6.86 Q 7.07 -7.07 6.86 -4.92 Q 6.65 -2.76 8.32 -1.38 Q 10 0 8.32 1.38 Q 6.65 2.76 6.86 4.92 Q 7.07 7.07 4.92 6.86 Q 2.76 6.65 1.38 8.32 Q 0 10 -1.38 8.32 Q -2.76 6.65 -4.92 6.86 Q -7.07 7.07 -6.86 4.92 Q -6.65 2.76 -8.32 1.38 Q -10 0 -8.32 -1.38 Q -6.65 -2.76 -6.86 -4.92 Q -7.07 -7.07 -4.92 -6.86 Q -2.76 -6.65 -1.38 -8.32 Z" fill="#362758"/>
+      <path d="M -1.38 -8.32 Q 0.0 -10.0 1.38 -8.32 Q 2.76 -6.65 4.92 -6.86 Q 7.07 -7.07 6.86 -4.92 Q 6.65 -2.76 8.32 -1.38 Q 10.0 0.0 8.32 1.38 Q 6.65 2.76 6.86 4.92 Q 7.07 7.07 4.92 6.86 Q 2.76 6.65 1.38 8.32 Q 0.0 10.0 -1.38 8.32 Q -2.76 6.65 -4.92 6.86 Q -7.07 7.07 -6.86 4.92 Q -6.65 2.76 -8.32 1.38 Q -10.0 0.0 -8.32 -1.38 Q -6.65 -2.76 -6.86 -4.92 Q -7.07 -7.07 -4.92 -6.86 Q -2.76 -6.65 -1.38 -8.32 Z" fill="#362758"/>
     </g></g>
     <g transform="translate(824, 192)"><g>
       <animateTransform attributeName="transform" type="translate" values="0,0;-4,5;0,0" dur="4.1s" repeatCount="indefinite"/>
@@ -29,7 +29,7 @@
     </g></g>
     <g transform="translate(766, 266)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="16s" repeatCount="indefinite"/>
-      <path d="M -2.68 -8.68 Q 0 -12 2.68 -8.68 Q 5.37 -5.37 8.68 -2.68 Q 12 0 8.68 2.68 Q 5.37 5.37 2.68 8.68 Q 0 12 -2.68 8.68 Q -5.37 5.37 -8.68 2.68 Q -12 0 -8.68 -2.68 Q -5.37 -5.37 -2.68 -8.68 Z" fill="#282138"/>
+      <path d="M -2.69 -8.69 Q 0.0 -12.0 2.69 -8.69 Q 5.37 -5.37 8.69 -2.69 Q 12.0 0.0 8.69 2.69 Q 5.37 5.37 2.69 8.69 Q 0.0 12.0 -2.69 8.69 Q -5.37 5.37 -8.69 2.69 Q -12.0 0.0 -8.69 -2.69 Q -5.37 -5.37 -2.69 -8.69 Z" fill="#282138"/>
     </g></g>
     <g transform="translate(612, 268)"><g>
       <animateTransform attributeName="transform" type="translate" values="0,0;0,-4;0,0" dur="3.6s" repeatCount="indefinite"/>
@@ -55,7 +55,7 @@
   <text x="52" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">3</text>
   <text x="52" y="152" fill="#9D92B0" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Repositories</text>
   <rect x="238" y="86" width="194" height="84" rx="22" fill="#1C1924"/>
-  <text x="258" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">438</text>
+  <text x="258" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">443</text>
   <text x="258" y="152" fill="#9D92B0" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Contributions / yr</text>
   <rect x="444" y="86" width="194" height="84" rx="22" fill="#1C1924"/>
   <text x="464" y="128" fill="#EFEAF7" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">2</text>
@@ -66,7 +66,7 @@
 
   <!-- Languages -->
   <text x="32" y="210" fill="#EFEAF7" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="600">Top languages</text>
-  <text x="848" y="210" text-anchor="end" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5">Updated · 28.12.2026 · 14:47 UTC</text>
+  <text x="848" y="210" text-anchor="end" fill="#9D92B0" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="11.5">Updated · 28.12.2026 · 15:04 UTC</text>
   <rect x="32" y="224" width="816" height="16" rx="8" fill="#262231"/>
   <rect x="32" y="224" width="498" height="16" rx="8" fill="#B28CFF"/>
   <rect x="534" y="224" width="193" height="16" rx="8" fill="#F09E54"/>
