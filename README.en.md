@@ -7,11 +7,11 @@
 
 <br><br>
 
-<!-- Hero card M3E -->
+<!-- Hero card M3E (animated GIF with living M3E shapes) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-en-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-en-light.png">
-  <img alt="Hi, I'm Ivan (Vaniahorosh)" src="./assets/hero-en-dark.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-en-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-en-light.gif">
+  <img alt="Hi, I'm Ivan (Vaniahorosh)" src="./assets/hero-en-dark.gif" width="100%">
 </picture>
 
 <br><br>

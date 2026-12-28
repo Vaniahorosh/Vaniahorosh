@@ -7,11 +7,11 @@
 
 <br><br>
 
-<!-- Hero-карточка M3E -->
+<!-- Hero-карточка M3E (анимированный GIF с живыми M3E-фигурами) -->
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-ru-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-ru-light.png">
-  <img alt="Привет, я Иван (Vaniahorosh)" src="./assets/hero-ru-dark.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-ru-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-ru-light.gif">
+  <img alt="Привет, я Иван (Vaniahorosh)" src="./assets/hero-ru-dark.gif" width="100%">
 </picture>
 
 <br><br>

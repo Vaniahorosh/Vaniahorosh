@@ -204,7 +204,7 @@ def fetch_github_data() -> dict:
             {"name": "CSS", "pct": 18},
         ],
         "calendar": fallback_calendar,
-        "updated_at": dt.datetime.now(dt.timezone.utc).strftime("%d.%m.%Y · %H:%M UTC"),
+        "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime("%d.%m.%Y · %H:%M"),
         "live": False,
     }
 
@@ -376,7 +376,7 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
     lbl_stars = "Звёзды" if is_ru else "Stars"
     lbl_followers = "Подписчики" if is_ru else "Followers"
     lbl_langs = "Распределение языков" if is_ru else "Top languages"
-    lbl_updated = f"Обновлено · {stats['updated_at']}" if is_ru else f"Updated · {stats['updated_at']}"
+    lbl_updated = f"Обновлено · {stats['updated_at']} МСК" if is_ru else f"Updated · {stats['updated_at']} MSK"
 
     # Metric tiles
     metrics = [
