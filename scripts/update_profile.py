@@ -15,6 +15,7 @@ import json
 import math
 import os
 import pathlib
+import random
 import urllib.error
 import urllib.request
 
@@ -508,18 +509,32 @@ def render_tetris_svg(stats: dict, lang: str, theme_name: str) -> str:
             fill = t["grid_levels"][max(0, min(4, lvl))]
             cells.append(f'  <rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3.5" fill="{fill}"/>')
 
-    # Falling M3E tetromino pieces (pure SMIL animation so it runs inside GitHub <img>)
-    pieces = [
-        # (col, blocks, color_idx, duration, begin)
-        (6, [(0, 0), (1, 0), (2, 0), (1, 1)], 0, "5.2s", "0s"),      # T-piece
-        (16, [(0, 0), (0, 1), (0, 2), (1, 2)], 1, "6.4s", "-1.8s"),  # L-piece
-        (26, [(0, 0), (1, 0), (2, 0), (3, 0)], 4, "4.9s", "-0.9s"),  # I-piece
-        (37, [(0, 0), (1, 0), (1, 1), (2, 1)], 2, "5.8s", "-2.7s"),  # Z-piece
-        (46, [(0, 0), (1, 0), (0, 1), (1, 1)], 3, "6.1s", "-3.4s"),  # O-piece
+    # Randomized falling M3E tetromino pieces (shuffled on every workflow run)
+    shapes = [
+        [(0, 0), (1, 0), (2, 0), (1, 1)],  # T
+        [(0, 0), (0, 1), (0, 2), (1, 2)],  # L
+        [(1, 0), (1, 1), (1, 2), (0, 2)],  # J
+        [(0, 0), (1, 0), (2, 0), (3, 0)],  # I
+        [(0, 0), (0, 1), (0, 2), (0, 3)],  # I vertical
+        [(0, 0), (1, 0), (1, 1), (2, 1)],  # Z
+        [(1, 0), (2, 0), (0, 1), (1, 1)],  # S
+        [(0, 0), (1, 0), (0, 1), (1, 1)],  # O
     ]
+    rng = random.SystemRandom()
+    candidate_cols = list(range(1, max(2, cols - 4), 6))
+    rng.shuffle(candidate_cols)
+    chosen_cols = sorted(candidate_cols[: rng.randint(6, min(8, len(candidate_cols)))])
+
     falling_svg = []
-    for col, blocks, c_idx, dur, begin in pieces:
-        color = t["tetromino"][c_idx]
+    for col in chosen_cols:
+        blocks = rng.choice(shapes)
+        color = rng.choice(t["tetromino"])
+        dur_val = round(rng.uniform(3.8, 7.2), 1)
+        begin_val = round(-rng.uniform(0.0, dur_val), 1)
+        start_y = round(origin_y - rng.randint(28, 44), 1)
+        mid1_y = round(origin_y + rng.randint(10, 28), 1)
+        mid2_y = round(origin_y + rng.randint(40, 60), 1)
+        end_y = round(origin_y + rng.randint(72, 92), 1)
         px = round(origin_x + col * pitch, 1)
         rects = "".join(
             f'<rect x="{bx * pitch}" y="{by * pitch}" width="{cell}" height="{cell}" rx="3.5" fill="{color}"/>'
@@ -528,11 +543,11 @@ def render_tetris_svg(stats: dict, lang: str, theme_name: str) -> str:
         falling_svg.append(
             f"""  <g opacity="0.92">
     <animateTransform attributeName="transform" type="translate"
-      values="{px},{origin_y - 34};{px},{origin_y + 18};{px},{origin_y + 52};{px},{origin_y + 82}"
-      keyTimes="0;0.35;0.72;1" dur="{dur}" begin="{begin}" repeatCount="indefinite"/>
+      values="{px},{start_y};{px},{mid1_y};{px},{mid2_y};{px},{end_y}"
+      keyTimes="0;0.34;0.7;1" dur="{dur_val}s" begin="{begin_val}s" repeatCount="indefinite"/>
     <animate attributeName="opacity"
       values="0;0.96;0.96;0.2;0"
-      keyTimes="0;0.1;0.78;0.92;1" dur="{dur}" begin="{begin}" repeatCount="indefinite"/>
+      keyTimes="0;0.1;0.78;0.92;1" dur="{dur_val}s" begin="{begin_val}s" repeatCount="indefinite"/>
     {rects}
   </g>"""
         )
