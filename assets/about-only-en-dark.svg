@@ -1,6 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="172" viewBox="0 0 880 172" fill="none">
   <title>About</title>
   <rect x="0.5" y="0.5" width="879" height="171" rx="28" fill="#131118" stroke="#322C42" stroke-width="1"/>
+  <defs><clipPath id="snow-about-clip"><rect x="1" y="1" width="878" height="170" rx="27"/></clipPath></defs>
+  <g clip-path="url(#snow-about-clip)" pointer-events="none">
+    <path d="M 46 1 C 72 13, 118 11, 152 6 C 186 14, 228 11, 256 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <path d="M 352 1 C 390 11, 424 14, 460 7 C 492 13, 516 10, 538 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <path d="M 620 1 C 656 12, 700 15, 740 7 C 778 14, 814 11, 838 1 Z" fill="#EFEAF7" opacity="0.78"/>
+    <circle cx="88" cy="-6" r="2.0" fill="#FFFFFF" opacity="0.58"><animateTransform attributeName="transform" type="translate" values="0,0;10,188" dur="12.5s" begin="-2.0s" repeatCount="indefinite"/></circle>
+    <circle cx="196" cy="-6" r="1.6" fill="#FFFFFF" opacity="0.45"><animateTransform attributeName="transform" type="translate" values="0,0;-12,188" dur="14.2s" begin="-6.1s" repeatCount="indefinite"/></circle>
+    <circle cx="318" cy="-6" r="2.4" fill="#FFFFFF" opacity="0.62"><animateTransform attributeName="transform" type="translate" values="0,0;8,188" dur="11.0s" begin="-4.5s" repeatCount="indefinite"/></circle>
+    <circle cx="446" cy="-6" r="1.7" fill="#FFFFFF" opacity="0.42"><animateTransform attributeName="transform" type="translate" values="0,0;-10,188" dur="15.0s" begin="-9.0s" repeatCount="indefinite"/></circle>
+    <circle cx="564" cy="-6" r="2.2" fill="#FFFFFF" opacity="0.56"><animateTransform attributeName="transform" type="translate" values="0,0;14,188" dur="13.4s" begin="-1.2s" repeatCount="indefinite"/></circle>
+    <circle cx="678" cy="-6" r="1.8" fill="#FFFFFF" opacity="0.48"><animateTransform attributeName="transform" type="translate" values="0,0;-8,188" dur="12.0s" begin="-7.8s" repeatCount="indefinite"/></circle>
+    <circle cx="786" cy="-6" r="2.5" fill="#FFFFFF" opacity="0.60"><animateTransform attributeName="transform" type="translate" values="0,0;9,188" dur="13.8s" begin="-3.6s" repeatCount="indefinite"/></circle>
+    <circle cx="842" cy="-6" r="1.5" fill="#FFFFFF" opacity="0.40"><animateTransform attributeName="transform" type="translate" values="0,0;-11,188" dur="15.6s" begin="-11.0s" repeatCount="indefinite"/></circle>
+  </g>
   <!-- Official M3E animated background shapes -->
   <g opacity="0.82">
     <g transform="translate(748, 44)"><g>

@@ -175,6 +175,51 @@ def _m3e_bg_shapes_tetris(t: dict) -> str:
   </g>"""
 
 
+def _snow_layer_svg(w: int, h: int, theme_name: str, count: int = 12, drift_h: int = 10, seed: int = 1) -> str:
+    """Lightweight slow falling snow + subtle snowdrifts along the top edge of a card."""
+    is_dark = theme_name == "dark"
+    drift_fill = "#EFEAF7" if is_dark else "#F4F0FC"
+    drift_op = "0.78" if is_dark else "0.95"
+    flake_fill = "#FFFFFF" if is_dark else "#CBB5FF"
+
+    # Soft wavy snowdrift cap tucked along the top rounded border
+    cap_paths = [
+        f"M 46 1 C 72 {drift_h + 4}, 118 {drift_h + 2}, 152 {drift_h - 3} C 186 {drift_h + 5}, 228 {drift_h + 2}, 256 1 Z",
+        f"M {w - 260} 1 C {w - 224} {drift_h + 3}, {w - 180} {drift_h + 6}, {w - 140} {drift_h - 2} C {w - 102} {drift_h + 5}, {w - 66} {drift_h + 2}, {w - 42} 1 Z",
+    ]
+    if w >= 600:
+        mid = w // 2
+        cap_paths.append(
+            f"M {mid - 88} 1 C {mid - 50} {drift_h + 2}, {mid - 16} {drift_h + 5}, {mid + 20} {drift_h - 2} C {mid + 52} {drift_h + 4}, {mid + 76} {drift_h + 1}, {mid + 98} 1 Z"
+        )
+
+    rng = random.Random(seed)
+    flakes = []
+    for _ in range(count):
+        fx = round(rng.uniform(22, w - 22), 1)
+        r = round(rng.uniform(1.4, 2.8), 1)
+        dur = round(rng.uniform(9.5, 16.5), 1)
+        begin = round(-rng.uniform(0.0, dur), 1)
+        dx = round(rng.uniform(-16, 16), 1)
+        op = round(rng.uniform(0.32, 0.72), 2)
+        flakes.append(
+            f'    <circle cx="{fx}" cy="-6" r="{r}" fill="{flake_fill}" opacity="{op}">'
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'values="0,0;{dx},{h + 16}" dur="{dur}s" begin="{begin}s" repeatCount="indefinite"/>'
+            f'</circle>'
+        )
+
+    drifts = "\n".join(f'    <path d="{d}" fill="{drift_fill}" opacity="{drift_op}"/>' for d in cap_paths)
+    clip_id = f"snow-clip-{w}-{h}-{seed}"
+    return (
+        f'  <defs><clipPath id="{clip_id}"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="27"/></clipPath></defs>\n'
+        f'  <g clip-path="url(#{clip_id})" pointer-events="none">\n'
+        f'{drifts}\n'
+        + "\n".join(flakes)
+        + "\n  </g>"
+    )
+
+
 def _request_json(url: str, method: str = "GET", payload: dict | None = None) -> dict | list:
     headers = {
         "User-Agent": f"{USERNAME}-profile-updater",
@@ -486,6 +531,7 @@ def render_stats_svg(stats: dict, lang: str, theme_name: str) -> str:
   <title>{html.escape(title)} — {html.escape(USERNAME)}</title>
   <rect x="0.5" y="0.5" width="879" height="303" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
 {_m3e_bg_shapes_stats(t)}
+{_snow_layer_svg(880, 304, theme_name, count=14, drift_h=9, seed=11)}
 
   <!-- Header -->
   <circle cx="44" cy="44" r="14" fill="{t['primary_container']}"/>
@@ -587,6 +633,7 @@ def render_tetris_svg(stats: dict, lang: str, theme_name: str) -> str:
   <title>{html.escape(title)}</title>
   <rect x="0.5" y="0.5" width="879" height="205" rx="28" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
 {_m3e_bg_shapes_tetris(t)}
+{_snow_layer_svg(880, 206, theme_name, count=12, drift_h=8, seed=23)}
 
   <!-- Header -->
   <g transform="translate(32, 27)">
@@ -644,6 +691,7 @@ def render_project_card_svg(project: dict, lang: str, theme_name: str, idx: int)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="432" height="96" viewBox="0 0 432 96" fill="none">
   <title>{html.escape(name)}</title>
   <rect x="0.5" y="0.5" width="431" height="95" rx="22" fill="{t['surface']}" stroke="{t['outline']}" stroke-width="1"/>
+{_snow_layer_svg(432, 96, theme_name, count=6, drift_h=6, seed=31 + idx)}
   <g opacity="0.72">
     <g transform="translate(392, 32)"><g>
       <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="{dur_rot}s" repeatCount="indefinite"/>

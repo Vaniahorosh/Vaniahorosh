@@ -179,6 +179,31 @@ def render_hero_gif(lang: str, theme_name: str, avatar_img: Image.Image, card_ma
         )
     bg_base.alpha_composite(glow)
 
+    # Pre-render subtle winter snowdrift caps along top edge of Hero card
+    snow_layer = Image.new("RGBA", (W * SCALE, H * SCALE), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(snow_layer)
+    drift_col = (239, 234, 247, 205) if theme_name == "dark" else (244, 240, 252, 240)
+    for x0, x1, amp in [(44, 260, 11), (340, 540, 9), (600, 836, 12)]:
+        pts = [(x0 * SCALE, 0)]
+        steps = 20
+        for s in range(steps + 1):
+            frac = s / steps
+            px = (x0 + (x1 - x0) * frac) * SCALE
+            # Smooth soft double-mound snowdrift
+            py = (amp * math.sin(frac * math.pi) * (0.75 + 0.25 * math.sin(frac * 3 * math.pi))) * SCALE
+            pts.append((px, py))
+        pts.append((x1 * SCALE, 0))
+        sd.polygon(pts, fill=drift_col)
+
+    # Fixed lightweight snowflake tracks (14 flakes, seamless vertical loop)
+    flake_col = (255, 255, 255, 165) if theme_name == "dark" else (180, 155, 235, 170)
+    flakes = [
+        (64, 18, 2.2, 10), (142, 72, 1.8, -8), (228, 34, 2.6, 12), (312, 116, 1.9, -10),
+        (388, 52, 2.3, 8), (464, 144, 1.7, -6), (542, 26, 2.5, 10), (618, 96, 2.0, -12),
+        (694, 42, 1.8, 6), (768, 124, 2.4, -8), (826, 66, 2.1, 10), (108, 198, 2.0, -10),
+        (348, 212, 1.8, 8), (586, 206, 2.2, -6),
+    ]
+
     frames: list[Image.Image] = []
     for f in range(FRAMES):
         phase = f / FRAMES  # 0..1 seamless loop
@@ -237,6 +262,16 @@ def render_hero_gif(lang: str, theme_name: str, avatar_img: Image.Image, card_ma
 
         # Foreground text & pills
         canvas.alpha_composite(fg)
+
+        # Gentle winter snowfall + subtle top snowdrifts
+        for fx0, fy0, fr, fdx in flakes:
+            fy = (fy0 + phase * H) % H
+            fx = fx0 + math.sin(phase * 2.0 * math.pi) * fdx
+            draw.ellipse(
+                [(fx - fr) * SCALE, (fy - fr) * SCALE, (fx + fr) * SCALE, (fy + fr) * SCALE],
+                fill=flake_col,
+            )
+        canvas.alpha_composite(snow_layer)
 
         # Outer card rounded mask + border
         out = Image.new("RGBA", (W * SCALE, H * SCALE), t["surface"][:3] + (0,))
