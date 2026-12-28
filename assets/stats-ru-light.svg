@@ -36,26 +36,6 @@
       <path d="M-10 8 V-2 A10 10 0 0 1 10 -2 V8 Z" fill="#D6C6FA"/>
     </g></g>
   </g>
-  <defs><clipPath id="snow-clip-880-304-11"><rect x="1" y="1" width="878" height="302" rx="27"/></clipPath></defs>
-  <g clip-path="url(#snow-clip-880-304-11)" pointer-events="none">
-    <path d="M 46 1 C 72 13, 118 11, 152 6 C 186 14, 228 11, 256 1 Z" fill="#F4F0FC" opacity="0.95"/>
-    <path d="M 620 1 C 656 12, 700 15, 740 7 C 778 14, 814 11, 838 1 Z" fill="#F4F0FC" opacity="0.95"/>
-    <path d="M 352 1 C 390 11, 424 14, 460 7 C 492 13, 516 10, 538 1 Z" fill="#F4F0FC" opacity="0.95"/>
-    <circle cx="400.2" cy="-6" r="2.2" fill="#CBB5FF" opacity="0.55"><animateTransform attributeName="transform" type="translate" values="0,0;0.3,320" dur="16.0s" begin="-7.5s" repeatCount="indefinite"/></circle>
-    <circle cx="176.4" cy="-6" r="2.1" fill="#CBB5FF" opacity="0.44"><animateTransform attributeName="transform" type="translate" values="0,0;-13.0,320" dur="13.9s" begin="-11.0s" repeatCount="indefinite"/></circle>
-    <circle cx="97.8" cy="-6" r="2.5" fill="#CBB5FF" opacity="0.71"><animateTransform attributeName="transform" type="translate" values="0,0;15.4,320" dur="14.4s" begin="-0.6s" repeatCount="indefinite"/></circle>
-    <circle cx="568.7" cy="-6" r="2.3" fill="#CBB5FF" opacity="0.34"><animateTransform attributeName="transform" type="translate" values="0,0;0.9,320" dur="10.6s" begin="-0.2s" repeatCount="indefinite"/></circle>
-    <circle cx="181.0" cy="-6" r="1.7" fill="#CBB5FF" opacity="0.66"><animateTransform attributeName="transform" type="translate" values="0,0;-1.9,320" dur="9.7s" begin="-4.5s" repeatCount="indefinite"/></circle>
-    <circle cx="456.0" cy="-6" r="2.3" fill="#CBB5FF" opacity="0.43"><animateTransform attributeName="transform" type="translate" values="0,0;-1.4,320" dur="13.0s" begin="-8.6s" repeatCount="indefinite"/></circle>
-    <circle cx="856.0" cy="-6" r="2.8" fill="#CBB5FF" opacity="0.41"><animateTransform attributeName="transform" type="translate" values="0,0;-5.9,320" dur="15.4s" begin="-10.9s" repeatCount="indefinite"/></circle>
-    <circle cx="263.6" cy="-6" r="1.5" fill="#CBB5FF" opacity="0.47"><animateTransform attributeName="transform" type="translate" values="0,0;11.1,320" dur="14.9s" begin="-6.0s" repeatCount="indefinite"/></circle>
-    <circle cx="822.9" cy="-6" r="2.6" fill="#CBB5FF" opacity="0.51"><animateTransform attributeName="transform" type="translate" values="0,0;13.1,320" dur="9.5s" begin="-2.0s" repeatCount="indefinite"/></circle>
-    <circle cx="841.6" cy="-6" r="2.0" fill="#CBB5FF" opacity="0.43"><animateTransform attributeName="transform" type="translate" values="0,0;8.9,320" dur="10.0s" begin="-6.3s" repeatCount="indefinite"/></circle>
-    <circle cx="94.9" cy="-6" r="1.9" fill="#CBB5FF" opacity="0.42"><animateTransform attributeName="transform" type="translate" values="0,0;-12.2,320" dur="16.2s" begin="-12.3s" repeatCount="indefinite"/></circle>
-    <circle cx="106.5" cy="-6" r="1.5" fill="#CBB5FF" opacity="0.5"><animateTransform attributeName="transform" type="translate" values="0,0;1.9,320" dur="15.1s" begin="-2.7s" repeatCount="indefinite"/></circle>
-    <circle cx="181.4" cy="-6" r="2.4" fill="#CBB5FF" opacity="0.49"><animateTransform attributeName="transform" type="translate" values="0,0;-12.3,320" dur="10.4s" begin="-6.7s" repeatCount="indefinite"/></circle>
-    <circle cx="200.0" cy="-6" r="1.8" fill="#CBB5FF" opacity="0.67"><animateTransform attributeName="transform" type="translate" values="0,0;-6.3,320" dur="16.3s" begin="-13.1s" repeatCount="indefinite"/></circle>
-  </g>
 
   <!-- Header -->
   <circle cx="44" cy="44" r="14" fill="#E8DDFE"/>
@@ -70,7 +50,7 @@
   <text x="52" y="128" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">3</text>
   <text x="52" y="152" fill="#635877" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Репозитории</text>
   <rect x="238" y="86" width="194" height="84" rx="22" fill="#F3EFFA"/>
-  <text x="258" y="128" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">458</text>
+  <text x="258" y="128" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">459</text>
   <text x="258" y="152" fill="#635877" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="12.5" font-weight="500">Контрибуции / год</text>
   <rect x="444" y="86" width="194" height="84" rx="22" fill="#F3EFFA"/>
   <text x="464" y="128" fill="#1B1626" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="28" font-weight="700">2</text>
@@ -100,4 +80,28 @@
   <circle cx="548" cy="264" r="5.5" fill="#E8D366"/>
   <text x="561" y="268" fill="#1B1626" font-family="'Google Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">JavaScript</text>
   <text x="647.0" y="268" fill="#635877" font-family="'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, monospace" font-size="12">1%</text>
+  <defs><clipPath id="snow-clip-880-304-11"><rect x="1" y="1" width="878" height="302" rx="27"/></clipPath></defs>
+  <g clip-path="url(#snow-clip-880-304-11)" pointer-events="none">
+    <path d="M 46 1 C 72 16, 118 14, 152 9 C 186 17, 228 14, 256 1 Z" fill="#F4F0FC" opacity="0.98"/>
+    <path d="M 620 1 C 656 15, 700 18, 740 10 C 778 17, 814 14, 838 1 Z" fill="#F4F0FC" opacity="0.98"/>
+    <path d="M 352 1 C 390 14, 424 17, 460 10 C 492 16, 516 13, 538 1 Z" fill="#F4F0FC" opacity="0.98"/>
+    <circle cx="400.2" cy="-6" r="2.6" fill="#B59BF2" opacity="0.78"><animateTransform attributeName="transform" type="translate" values="0,0;0.3,320" dur="14.0s" begin="-6.5s" repeatCount="indefinite"/></circle>
+    <circle cx="176.4" cy="-6" r="2.6" fill="#B59BF2" opacity="0.68"><animateTransform attributeName="transform" type="translate" values="0,0;-14.6,320" dur="12.3s" begin="-9.8s" repeatCount="indefinite"/></circle>
+    <circle cx="97.8" cy="-6" r="3.0" fill="#B59BF2" opacity="0.91"><animateTransform attributeName="transform" type="translate" values="0,0;17.4,320" dur="12.7s" begin="-0.5s" repeatCount="indefinite"/></circle>
+    <circle cx="568.7" cy="-6" r="2.7" fill="#B59BF2" opacity="0.6"><animateTransform attributeName="transform" type="translate" values="0,0;1.0,320" dur="9.4s" begin="-0.1s" repeatCount="indefinite"/></circle>
+    <circle cx="181.0" cy="-6" r="2.2" fill="#B59BF2" opacity="0.87"><animateTransform attributeName="transform" type="translate" values="0,0;-2.1,320" dur="8.7s" begin="-4.0s" repeatCount="indefinite"/></circle>
+    <circle cx="456.0" cy="-6" r="2.8" fill="#B59BF2" opacity="0.67"><animateTransform attributeName="transform" type="translate" values="0,0;-1.5,320" dur="11.5s" begin="-7.6s" repeatCount="indefinite"/></circle>
+    <circle cx="856.0" cy="-6" r="3.3" fill="#B59BF2" opacity="0.66"><animateTransform attributeName="transform" type="translate" values="0,0;-6.7,320" dur="13.5s" begin="-9.6s" repeatCount="indefinite"/></circle>
+    <circle cx="263.6" cy="-6" r="1.9" fill="#B59BF2" opacity="0.71"><animateTransform attributeName="transform" type="translate" values="0,0;12.5,320" dur="13.1s" begin="-5.2s" repeatCount="indefinite"/></circle>
+    <circle cx="822.9" cy="-6" r="3.1" fill="#B59BF2" opacity="0.74"><animateTransform attributeName="transform" type="translate" values="0,0;14.8,320" dur="8.5s" begin="-1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="841.6" cy="-6" r="2.4" fill="#B59BF2" opacity="0.67"><animateTransform attributeName="transform" type="translate" values="0,0;10.0,320" dur="8.9s" begin="-5.6s" repeatCount="indefinite"/></circle>
+    <circle cx="94.9" cy="-6" r="2.3" fill="#B59BF2" opacity="0.66"><animateTransform attributeName="transform" type="translate" values="0,0;-13.8,320" dur="14.3s" begin="-10.8s" repeatCount="indefinite"/></circle>
+    <circle cx="106.5" cy="-6" r="1.9" fill="#B59BF2" opacity="0.73"><animateTransform attributeName="transform" type="translate" values="0,0;2.1,320" dur="13.3s" begin="-2.4s" repeatCount="indefinite"/></circle>
+    <circle cx="181.4" cy="-6" r="2.9" fill="#B59BF2" opacity="0.72"><animateTransform attributeName="transform" type="translate" values="0,0;-13.8,320" dur="9.3s" begin="-6.0s" repeatCount="indefinite"/></circle>
+    <circle cx="200.0" cy="-6" r="2.2" fill="#B59BF2" opacity="0.88"><animateTransform attributeName="transform" type="translate" values="0,0;-7.1,320" dur="14.3s" begin="-11.5s" repeatCount="indefinite"/></circle>
+    <circle cx="198.2" cy="-6" r="2.4" fill="#B59BF2" opacity="0.92"><animateTransform attributeName="transform" type="translate" values="0,0;-14.4,320" dur="13.6s" begin="-8.7s" repeatCount="indefinite"/></circle>
+    <circle cx="200.3" cy="-6" r="2.2" fill="#B59BF2" opacity="0.6"><animateTransform attributeName="transform" type="translate" values="0,0;-7.3,320" dur="13.1s" begin="-4.3s" repeatCount="indefinite"/></circle>
+    <circle cx="97.3" cy="-6" r="2.7" fill="#B59BF2" opacity="0.73"><animateTransform attributeName="transform" type="translate" values="0,0;-4.6,320" dur="10.0s" begin="-6.0s" repeatCount="indefinite"/></circle>
+    <circle cx="823.8" cy="-6" r="2.5" fill="#B59BF2" opacity="0.63"><animateTransform attributeName="transform" type="translate" values="0,0;-11.4,320" dur="11.9s" begin="-10.3s" repeatCount="indefinite"/></circle>
+  </g>
 </svg>
